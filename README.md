@@ -1,9 +1,8 @@
 # bilibi-site
 
-The website for [bilibi.app](https://bilibi.app): what Bilibi is, why a business
-would adopt it, and where to start. Astro builds it to static HTML with no
-client JavaScript; the copy leads with malleability, productivity, joy and
-control, and carries the project's honest v0.1 status.
+The website for [bilibi.app](https://bilibi.app): what Bilibi is, who builds it,
+the Domains available today, and how to start. Astro builds it to static HTML.
+The only client JavaScript is `public/copy.js`, the copy button on the DIY prompt.
 
 ## Build
 

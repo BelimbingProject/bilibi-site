@@ -150,13 +150,5 @@ const description =
       </div>
     </div>
   </section>
-  <script is:inline>
-    document.querySelectorAll('.cmd-box .copy').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        await navigator.clipboard.writeText(btn.previousElementSibling.textContent.trim());
-        btn.classList.add('done');
-        setTimeout(() => btn.classList.remove('done'), 1500);
-      });
-    });
-  </script>
+  <script is:inline src="/copy.js" defer></script>
 </Base>
