@@ -35,6 +35,7 @@ const description =
         In that year, I came to know Magento and started serious programming. I worked on Magento, and later OpenMage until February 2025.
         By then, AI coding agents had become too good to ignore. I needed to take time off to understand AI in general. I started the Belimbing Project to apply what I learned over the years working
         as a programmer, to build a business application platform that's bendable like Magento/OpenMage.
+        The name comes from Bukit Belimbing, a small industrial area in Malaysia with about a hundred small and medium businesses.
       </p>
     </div>
   </section>
@@ -78,66 +79,6 @@ const description =
     </div>
   </section>
 
-  <!-- What malleable means -->
-  <section id="malleable" aria-labelledby="malleable-h">
-    <div class="wrap">
-      <div class="narrow">
-        <p class="eyebrow">What malleable means</p>
-        <h2 id="malleable-h">It starts soft, and takes your shape</h2>
-        <p>
-          Most business software is hard: built for someone else's process, then frozen.
-          Bilibi starts soft. Your people describe how the work actually goes, an AI agent
-          builds it on the shared foundation, and your people check the result the way
-          they would check a new colleague's work — by whether the job comes out right.
-          When the job changes, the software changes with it.
-        </p>
-      </div>
-      <div class="diagram" role="img" aria-label="Bilibi has four parts: Base and Core supply the shared foundation; Domains are business areas; Extensions are your company's own changes.">
-        <div><strong>Base</strong><span>Sign-in, permissions, audit, files, mail — the foundation every part shares.</span></div>
-        <div><strong>Core</strong><span>Companies, people and addresses, scoped to your business.</span></div>
-        <div><strong>Domains</strong><span>Business areas such as Finance and Factory, built by the people who know that work.</span></div>
-        <div class="you"><strong>Your Extensions</strong><span>Your company's own changes, in your own repository. Yours to keep, share or sell.</span></div>
-      </div>
-      <p class="narrow muted">
-        One installation serves many companies, each isolated from the others — so an IT
-        service provider can run Bilibi for its clients, and no client has to provision
-        or maintain a server of their own.
-      </p>
-    </div>
-  </section>
-
-  <!-- Productivity, Joy, Control -->
-  <section aria-labelledby="outcomes">
-    <div class="wrap">
-      <p class="eyebrow">What you get</p>
-      <h2 id="outcomes">Productivity, joy, control</h2>
-      <div class="grid3">
-        <div class="card accent">
-          <h3>Productivity</h3>
-          <p>
-            A small team, not a department. Sign-in, roles, audit and multi-company
-            isolation are already built, and the agent does the building legwork — so
-            your people describe, check, and finish real work faster.
-          </p>
-        </div>
-        <div class="card accent">
-          <h3>Joy</h3>
-          <p>
-            Screens in your people's own words, for the work they actually do. No
-            workaround spreadsheets, no fighting a system designed for another company.
-            Software that fits feels lighter across a whole working week.
-          </p>
-        </div>
-        <div class="card accent">
-          <h3>Control</h3>
-          <p>
-            You own the code and the data. It runs where you choose. When the job changes, you change the
-            system: no vendor ticket, no per-seat rent for the privilege.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- AI under control / security -->
   <section id="control" aria-labelledby="control-h">
@@ -192,124 +133,23 @@ const description =
     </div>
   </section>
 
-  <!-- Start with one workflow -->
+  <!-- Get started -->
   <section id="start" aria-labelledby="start-h">
     <div class="wrap">
-      <div class="narrow">
-        <p class="eyebrow">Where to start</p>
-        <h2 id="start-h">Start with one workflow</h2>
-        <p>
-          Not a migration, and not a bet-the-company decision. Pick one painful process.
-          Describe how it goes, let an agent build it, and have the people who do that
-          work check it. Keep it, change it, or shape the next one.
-        </p>
-      </div>
+      <p class="eyebrow">Get started</p>
+      <h2 id="start-h">Two ways to start</h2>
       <div class="grid2 mt24">
         <div class="card">
-          <h3>Request an invitation</h3>
-          <p class="muted">Bilibi is available by invitation only. Send Kiat a message on LinkedIn to request an invitation.</p>
+          <h3>Bilibi SaaS</h3>
+          <p class="muted">By invitation only. Send me a message on LinkedIn.</p>
           <p><a class="btn primary" href="https://www.linkedin.com/in/ngkiatsiong/">Message Kiat on LinkedIn</a></p>
         </div>
         <div class="card">
-          <h3>Build your own product on Bilibi</h3>
-          <p class="muted">Start from the app maker: Bilibi at a tested version, ready for your Domains, your releases, your servers.</p>
+          <h3>Run it yourself</h3>
+          <p class="muted">Start from the app maker: Bilibi at a tested version, ready for your own Domains.</p>
           <code class="cmd">git clone https://github.com/BelimbingProject/bilibi-app-maker<br />cd bilibi-app-maker<br />./bilibi start</code>
           <p class="mt14"><a href="https://github.com/BelimbingProject/bilibi-app-maker">bilibi-app-maker on GitHub →</a></p>
         </div>
-      </div>
-      <p class="small mt16">
-        Want to change Bilibi itself, or build a Domain or Extension for everyone?
-        Start in <a href="https://github.com/BelimbingProject/bilibi">the Bilibi repository</a> instead —
-        the same <code>./bilibi start</code> opens it in your browser.
-      </p>
-    </div>
-  </section>
-
-  <!-- What works today -->
-  <section id="today" aria-labelledby="today-h">
-    <div class="wrap">
-      <p class="eyebrow">Proof, not promises</p>
-      <h2 id="today-h">What works today</h2>
-      <div class="card">
-        <h3>The foundation</h3>
-        <ul class="tight muted">
-          <li>Sign-in with server-held sessions, password reset, and optional company single sign-on (OIDC) and SCIM provisioning</li>
-          <li>Roles, capabilities and direct grants — a deny always wins; sensitive fields can be masked</li>
-          <li>Companies, people and addresses, edited in place, scoped to your business</li>
-          <li>Append-only audit: old value, new value, and who made the change</li>
-          <li>Agent access through OAuth, <code>/api/v1</code> and <code>/mcp</code> — connect an AI app from My settings → AI connections</li>
-          <li>A live notification bell, tiled workspace, calendars and boards over the same records</li>
-        </ul>
-      </div>
-      <div class="domains">
-            <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-finance"><h3>Finance</h3><p class="muted">Ledger, bills and payments, invoices and receipts, bank statements and reports.</p><span class="go">View on GitHub →</span></a>
-            <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-factory"><h3>Factory</h3><p class="muted">Stock and lots, products with formulas and routings, production orders.</p><span class="go">View on GitHub →</span></a>
-            <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-commerce"><h3>Commerce</h3><p class="muted">Products, quotations and sales orders.</p><span class="go">View on GitHub →</span></a>
-            <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-people"><h3>People</h3><p class="muted">Employment, attendance, leave, claims, skills, training and payroll.</p><span class="go">View on GitHub →</span></a>
-            <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-supply-chain"><h3>Supply Chain</h3><p class="muted">Suppliers, purchase requests, purchase orders and goods received.</p><span class="go">View on GitHub →</span></a>
-            <a class="card domain" href="https://github.com/BelimbingProject/bilibi"><h3>Your Domain</h3><p class="muted">The business area only your people understand. Build it, own it, share or sell it.</p><span class="go">Start from the platform →</span></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Who it is for / not for -->
-  <section class="notfit" aria-labelledby="fit-h">
-    <div class="wrap">
-      <p class="eyebrow">An honest fit</p>
-      <h2 id="fit-h">Who Bilibi is for — and who it is not</h2>
-      <div class="grid2">
-        <div class="card">
-          <h3>Choose Bilibi if</h3>
-          <ul class="tight muted">
-            <li>You run a small or medium business, and your people can describe how the work goes</li>
-            <li>You build software for businesses, and want the foundation already done</li>
-            <li>You are an IT service provider who could run one installation for many clients</li>
-            <li>You are founding a SaaS product and would rather own your platform than rent it</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Do not choose Bilibi if</h3>
-          <ul class="tight muted">
-            <li>You want a finished package, and someone else to blame when it does not fit</li>
-            <li>Your people cannot describe how the work goes, or check whether what was built is correct</li>
-            <li>You need it in production next month, with backups, monitoring and support already in place</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Story -->
-  <section aria-labelledby="story-h">
-    <div class="wrap narrow">
-      <p class="eyebrow">Where it started</p>
-      <h2 id="story-h">Bukit Belimbing</h2>
-      <p>
-        Bilibi is named after Bukit Belimbing, a small industrial area in Malaysia where
-        about a hundred small and medium companies operate. The people there are experts
-        in their own work. They know what they want. The software built for them often
-        does not work the way they want — it is expensive, inflexible, and the licences
-        are a burden.
-      </p>
-      <p>
-        Bilibi started there, in 2025, as Belimbing. It is now a rewrite in Rust, chosen
-        for low memory use and a better contract for AI agents, and multi-tenant from
-        the ground up so an IT service provider can run it for clients who should never
-        have to maintain a server. It started in Bukit Belimbing, but it is for
-        businesses everywhere.
-      </p>
-      <p class="muted">— Kiat, solo builder</p>
-    </div>
-  </section>
-
-  <!-- Closing -->
-  <section aria-labelledby="closing-h">
-    <div class="wrap narrow closing">
-      <h2 id="closing-h">Take back control of your business software.</h2>
-      <p class="lede">Bilibi is available by invitation only. Send Kiat a message on LinkedIn to request an invitation.</p>
-      <div class="actions">
-        <a class="btn primary" href="https://www.linkedin.com/in/ngkiatsiong/">Message Kiat on LinkedIn</a>
-        <a class="btn" href="https://github.com/BelimbingProject/bilibi-app-maker">Build on Bilibi</a>
       </div>
     </div>
   </section>
