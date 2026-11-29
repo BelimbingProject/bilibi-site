@@ -80,55 +80,49 @@ const description =
   </section>
 
 
-  <!-- AI under control / security -->
+  <!-- AI & security -->
   <section id="control" aria-labelledby="control-h">
     <div class="wrap">
       <div class="narrow">
         <p class="eyebrow">AI &amp; security</p>
-        <h2 id="control-h">AI, under your control</h2>
+        <h2 id="control-h">Is it safe to let AI work in my business?</h2>
         <p>
-          Letting software act for you is only reasonable if it cannot act beyond you.
-          In Bilibi, an AI agent signs in for a person and works through the same
-          operations, permission checks and denials that person faces — never around
-          them. You do not have to trust the agent. You can check.
+          In Bilibi, an AI assistant works for a person. It can only do what that person can do.
+          Here are the common worries, and what Bilibi does about each.
         </p>
       </div>
       <div class="table-scroll">
         <table class="fears">
           <tbody>
             <tr>
-              <th scope="row">“The AI will do things we didn't ask for.”</th>
-              <td>Agents act for a named person, with that person's permissions. An agent can never do more than the person who connected it, and sensitive actions still ask that person for a fresh 2FA code.</td>
+              <th scope="row">Will the AI do things I didn't ask for?</th>
+              <td>The AI signs in as you and works with your permissions. If you can't delete an invoice, neither can the AI. For important actions, Bilibi asks you for a 2FA code before it goes ahead.</td>
             </tr>
             <tr>
-              <th scope="row">“It will make mistakes we can't see.”</th>
-              <td>Every change records its old and new values, and who — or which agent, for whom — made it, in an append-only audit written in the same save. Don't trust; look.</td>
+              <th scope="row">What if the AI makes a mistake?</th>
+              <td>Bilibi records every change: the value before, the value after, and who made it. If the AI made it, the record shows the AI and the person it worked for. No one can edit the record, so you can always check.</td>
             </tr>
             <tr>
-              <th scope="row">“Our company data will leak.”</th>
-              <td>Each company's data is isolated in every query. Roles are fine-grained, a deny always wins, and individual fields can be masked. You run Bilibi where you choose, on standard PostgreSQL.</td>
+              <th scope="row">Will other companies see my data?</th>
+              <td>No. Each company's data is kept apart. You decide who sees what, and you can hide fields, such as salary, from people who don't need them.</td>
             </tr>
             <tr>
-              <th scope="row">“We'll be locked in again.”</th>
-              <td>MIT-licensed code, your Domains and Extensions in your own repositories. If Bilibi disappeared tomorrow, what you built stays yours.</td>
+              <th scope="row">Will I be stuck with Bilibi?</th>
+              <td>No. Bilibi is open source under the MIT licence. What you build is yours, in your own repository. If Bilibi stops tomorrow, you keep everything.</td>
             </tr>
             <tr>
-              <th scope="row">“We'd have to change how we work.”</th>
-              <td>It is the reverse. Your people are the experts; their description of the work is the specification. The software takes your shape.</td>
+              <th scope="row">Do we have to change how we work?</th>
+              <td>No. You describe how your work is done, and the software is built to fit it.</td>
             </tr>
             <tr>
-              <th scope="row">“We're not technical enough to judge AI output.”</th>
-              <td>The person who knows the job judges the result by whether the work comes out right. That is exactly who Bilibi is built for.</td>
+              <th scope="row">We are not technical. How do we check the AI's work?</th>
+              <td>The same way you check a new staff member's work: use it and see if the result is right. You know your work best.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p class="small mt16">
-        Security is built in from the start: per-tenant isolation in every query,
-        fine-grained permissions, append-only audit, and two-factor step-up for
-        sensitive actions. Bilibi is open code, so these claims can be read, not just
-        believed. It is not certified for any compliance standard yet — we would rather
-        say that plainly.
+        Bilibi does not have a security certification yet. The code is open, so anyone can read it and check how it works.
       </p>
     </div>
   </section>
