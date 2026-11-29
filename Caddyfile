@@ -1,0 +1,33 @@
+{
+	auto_https off
+	admin off
+}
+
+http://bilibi.app:8088, http://127.0.0.1:8088 {
+	root * /home/kiat/repo/bilibi-site/dist
+	encode gzip
+	file_server
+
+	header {
+		-Server
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "DENY"
+		Content-Security-Policy "default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+	}
+
+	@static path /fonts/* /favicon.svg /logo.svg /_astro/*
+	header @static Cache-Control "public, max-age=31536000, immutable"
+
+	@html path / /index.html /404.html
+	header @html Cache-Control "no-cache"
+
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+http://www.bilibi.app:8088 {
+	redir https://bilibi.app{uri} permanent
+}

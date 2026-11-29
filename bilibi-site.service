@@ -1,0 +1,13 @@
+[Unit]
+Description=Bilibi marketing site (bilibi.app) static server
+After=network.target
+
+[Service]
+Type=simple
+User=kiat
+ExecStart=/usr/bin/caddy run --config /home/kiat/repo/bilibi-site/Caddyfile
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
