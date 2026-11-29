@@ -142,3 +142,10 @@ footer.site { border-top: 1px solid var(--line); padding: 36px 0 48px; font-size
 footer.site .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
 footer.site a { color: var(--muted); }
 .spacer { flex: 1; }
+
+.cmd-box { position: relative; }
+.cmd-box code.cmd { padding-right: 48px; }
+.cmd-box .copy { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 6px; background: transparent; color: #a8a29e; cursor: pointer; }
+.cmd-box .copy:hover, .cmd-box .copy:focus-visible { background: rgba(255,255,255,.1); color: #fafaf9; }
+.cmd-box .copy .i-done, .cmd-box .copy.done .i-copy { display: none; }
+.cmd-box .copy.done .i-done { display: block; color: #86efac; }
