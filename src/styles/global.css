@@ -25,6 +25,7 @@
   --line-strong: rgba(28, 25, 23, 0.22);
   --brand: #bef264;
   --brand-strong: #65a30d;
+  --brand-text: #4d7c0f;
   --brand-ink: #1a2e05;
   --brand-surface: #f7fee7;
   --action: #1a2e05;
@@ -47,7 +48,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--brand-strong); outline-offset: 3px; border-radius: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--brand-text); outline-offset: 3px; border-radius: 4px; }
 
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .narrow { max-width: 720px; }
@@ -65,7 +66,7 @@ header.site {
 .nav nav a { text-decoration: none; color: var(--muted); }
 .nav nav a:hover { color: var(--ink); }
 .nav nav .social { display: inline-flex; align-items: center; }
-@media (max-width: 640px) { .nav nav a:not(.social) { display: none; } }
+@media (max-width: 640px) { .nav nav a:not(.social):not(.nav-start) { display: none; } }
 
 .btn {
   display: inline-block; padding: 11px 20px; border-radius: 8px;
@@ -75,11 +76,11 @@ header.site {
 }
 .btn:hover { border-color: var(--brand-strong); }
 .btn.primary { background: var(--action); border-color: var(--action); color: #f7fee7; }
-.btn.primary:hover { background: var(--brand-strong); border-color: var(--brand-strong); color: #fff; }
+.btn.primary:hover { background: var(--brand-text); border-color: var(--brand-text); color: #fff; }
 
 section { padding: 72px 0; }
 section + section { border-top: 1px solid var(--line); }
-.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-strong); margin: 0 0 14px; }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-text); margin: 0 0 14px; }
 h1 { font-size: clamp(38px, 6vw, 58px); line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 22px; color: var(--ink-strong); }
 h2 { font-size: clamp(28px, 4vw, 36px); line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 16px; color: var(--ink-strong); }
 h3 { font-size: 19px; margin: 0 0 8px; letter-spacing: -0.01em; }
@@ -89,7 +90,9 @@ p { margin: 0 0 16px; }
 .small { font-size: 14px; color: var(--muted); }
 
 .hero { padding: 84px 0 72px; }
-.hero-inner { max-width: 820px; margin-inline: auto; }
+.hero-inner { max-width: 820px; }
+.hero + section { border-top: 1px solid var(--line); }
+h1, h2 { text-wrap: balance; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero .actions { margin-bottom: 20px; }
 .mt14 { margin-top: 14px; }
@@ -130,9 +133,10 @@ ul.tight li:last-child { margin-bottom: 0; }
 .domains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 @media (max-width: 820px) { .domains { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .domains { grid-template-columns: 1fr; } }
-.domain { text-decoration: none; display: block; }
+.domain { text-decoration: none; display: flex; flex-direction: column; }
+.domain .go { margin-top: auto; }
 .domain:hover { border-color: var(--brand-strong); }
-.domain .go { font-size: 14px; color: var(--brand-strong); font-weight: 600; }
+.domain .go { font-size: 14px; color: var(--brand-text); font-weight: 600; }
 
 code.cmd { display: block; background: var(--ink-strong); color: #e7e5e4; border-radius: 10px; padding: 16px 18px; font-size: 13.5px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 
@@ -143,9 +147,6 @@ footer.site .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: cente
 footer.site a { color: var(--muted); }
 .spacer { flex: 1; }
 
-.cmd-box { position: relative; }
-.cmd-box code.cmd { padding-right: 48px; }
-.cmd-box .copy { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 6px; background: transparent; color: #a8a29e; cursor: pointer; }
-.cmd-box .copy:hover, .cmd-box .copy:focus-visible { background: rgba(255,255,255,.1); color: #fafaf9; }
-.cmd-box .copy .i-done, .cmd-box .copy.done .i-copy { display: none; }
-.cmd-box .copy.done .i-done { display: block; color: #86efac; }
+.cmd-box code.cmd { margin-bottom: 10px; }
+.cmd-box .copy { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; cursor: pointer; font-family: inherit; }
+.cmd-box .copy.done { border-color: var(--brand-text); color: var(--brand-text); }
