@@ -147,6 +147,10 @@ footer.site .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: cente
 footer.site a { color: var(--muted); }
 .spacer { flex: 1; }
 
-.cmd-box code.cmd { margin-bottom: 10px; }
-.cmd-box .copy { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; cursor: pointer; font-family: inherit; }
-.cmd-box .copy.done { border-color: var(--brand-text); color: var(--brand-text); }
+.cmd-box { position: relative; }
+.cmd-box code.cmd { padding-right: 52px; }
+.cmd-box .copy { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent; color: #a8a29e; cursor: pointer; }
+.cmd-box .copy:hover, .cmd-box .copy:focus-visible { background: rgba(255,255,255,.1); color: #fafaf9; }
+.cmd-box .copy .i-done, .cmd-box .copy.done .i-copy { display: none; }
+.cmd-box .copy.done .i-done { display: block; color: #86efac; }
+.copy-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

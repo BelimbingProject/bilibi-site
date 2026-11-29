@@ -140,10 +140,11 @@ const description =
           <p class="muted">Prompt example for your AI coding agent, such as Claude Code or Codex.</p>
           <div class="cmd-box">
             <code class="cmd">Follow the Start here steps in https://github.com/BelimbingProject/bilibi-app-maker to install Bilibi on this computer. Add these Domains: Finance, Factory, Commerce, Supply Chain, People and People Connector.</code>
-            <button class="btn copy" type="button">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
-              <span class="copy-label" aria-live="polite">Copy prompt</span>
+            <button class="copy" type="button" aria-label="Copy prompt">
+              <svg class="i-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+              <svg class="i-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
             </button>
+            <span class="copy-status" aria-live="polite"></span>
           </div>
           <p class="mt14"><a href="https://github.com/BelimbingProject/bilibi-app-maker">bilibi-app-maker on GitHub →</a></p>
         </div>

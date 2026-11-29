@@ -1,14 +1,15 @@
 document.querySelectorAll('.cmd-box .copy').forEach((btn) => {
-  const label = btn.querySelector('.copy-label');
-  const text = btn.parentElement.querySelector('code').textContent.trim();
+  const box = btn.parentElement;
+  const status = box.querySelector('.copy-status');
+  const text = box.querySelector('code').textContent.trim();
   btn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(text);
-      label.textContent = 'Copied';
       btn.classList.add('done');
+      status.textContent = 'Copied';
     } catch {
-      label.textContent = 'Select the text and copy it';
+      status.textContent = 'Select the text and copy it';
     }
-    setTimeout(() => { label.textContent = 'Copy prompt'; btn.classList.remove('done'); }, 2500);
+    setTimeout(() => { btn.classList.remove('done'); status.textContent = ''; }, 2500);
   });
 });
