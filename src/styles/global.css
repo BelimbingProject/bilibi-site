@@ -152,6 +152,9 @@ table.plans tbody th { background: var(--sunken); font-weight: 650; color: var(-
     color: var(--brand-text);
   }
 }
+table.plans ul { margin: 0; padding-left: 1.15em; }
+table.plans li + li { margin-top: 4px; }
+table.plans a { text-decoration: underline; text-underline-offset: 2px; }
 
 ul.tight { margin: 0; padding-left: 20px; }
 ul.tight li { margin-bottom: 8px; }
