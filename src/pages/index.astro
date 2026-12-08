@@ -90,7 +90,7 @@ const description =
         <p class="eyebrow">AI &amp; security</p>
         <h2 id="control-h">AI under your control</h2>
         <p>
-          In Bilibi, an AI agent works for a person. It can only do what that person can do.
+          In Bilibi, an AI bot works for a person. It can only do what that person can do.
           Here are the common worries, and what Bilibi does about each.
         </p>
       </div>
@@ -120,6 +120,116 @@ const description =
             <tr>
               <th scope="row">We are not technical. How do we check the AI's work?</th>
               <td>The same way you check a new staff member's work: use it and see if the result is right. You know your work best.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!--
+        TODO(copy): heading for the two tables below.
+        Draft title in the approved table: "Three ways to connect your AI bot".
+        TODO(copy): one intro sentence under that heading.
+        TODO(copy): "Best for" row (personal / team / API). The approved draft is explanatory, so it is not on the page.
+        TODO(copy): cost-model sentences beyond the prices below (time windows, idle, light use vs heavy use).
+        TODO(copy): "Flexibility and customisation" row.
+        TODO(copy): "When to use which" (three lines: personal, team, API).
+        TODO(copy): short privacy line (business/team plans and training; personal opt-out; API zero data retention and regional processing).
+        TODO(copy): heading for the provider table. Draft title: "Providers and models".
+        TODO(copy): note that "supported" means a documented custom remote MCP, not a tested Bilibi connection.
+        TODO(copy): note that the provider must reach a public Bilibi host (Claude: port 443).
+        TODO(copy): note that /ai/chat runs only while the bot is polling, and that always-on bot products are unconfirmed for that loop.
+      -->
+      <div class="table-scroll">
+        <table class="plans">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Personal plan</th>
+              <th scope="col">Team plan</th>
+              <th scope="col">API</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cost</th>
+              <td data-col="Personal plan">$20–$30/mo. Heavier plans $100–$200/mo. ChatGPT Pro is $100, $200, or $500/mo.</td>
+              <td data-col="Team plan">Claude Team Standard $25/mo or $20/mo annual. Premium $125/mo or $100/mo annual. Minimum 2 seats. ChatGPT Business Standard $25/mo or $20/mo annual. Premium $125/mo or $100/mo annual. Grok Teams $30, $100, or $200 per seat.</td>
+              <td data-col="API">Per million tokens. $0 when idle.</td>
+            </tr>
+            <tr>
+              <th scope="row">Trial site</th>
+              <td data-col="Personal plan">Yes, with plan limits. ChatGPT Plus: not documented. ChatGPT Pro: read/fetch only. Gemini app: personal Google account, US.</td>
+              <td data-col="Team plan">Yes. ChatGPT Business and Claude Team: an admin adds it, then each person signs in.</td>
+              <td data-col="API">Yes. On-prem is optional.</td>
+            </tr>
+            <tr>
+              <th scope="row">Shared</th>
+              <td data-col="Personal plan">No</td>
+              <td data-col="Team plan">Instructions and files. The connection is not shared.</td>
+              <td data-col="API">Only if you build it.</td>
+            </tr>
+            <tr>
+              <th scope="row">What you need</th>
+              <td data-col="Personal plan">A paid plan. A public Bilibi address.</td>
+              <td data-col="Team plan">A team plan. An admin. A public Bilibi address.</td>
+              <td data-col="API">An API key. A harness. On-prem is optional.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-scroll mt24">
+        <table class="plans">
+          <thead>
+            <tr>
+              <th scope="col">Provider</th>
+              <th scope="col">Personal plan</th>
+              <th scope="col">Team plan</th>
+              <th scope="col">Custom remote MCP</th>
+              <th scope="col">Bot product</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">ChatGPT (OpenAI)</th>
+              <td data-col="Personal plan">Plus $20/mo. Pro $100, $200, or $500/mo.</td>
+              <td data-col="Team plan">Business Standard $25/mo or $20/mo annual per seat. Premium $125/mo or $100/mo annual. Enterprise/Edu by sales.</td>
+              <td data-col="Custom remote MCP">Business and Enterprise/Edu: yes, read and write. Pro: read/fetch only. Plus: not documented. Free and Go: not listed.</td>
+              <td data-col="Bot product">ChatGPT dots. Plus, Pro, Business, Enterprise.</td>
+              <td data-col="Notes">Codex in Plus and Pro supports remote MCP. Custom GPTs can't hold an MCP connection.</td>
+            </tr>
+            <tr>
+              <th scope="row">Claude (Anthropic)</th>
+              <td data-col="Personal plan">Pro $20/mo ($17/mo annual). Max $100/mo. Ultra $200/mo.</td>
+              <td data-col="Team plan">Standard $25/mo ($20/mo annual) or Premium $125/mo ($100/mo annual). Minimum 2 seats. Enterprise by sales.</td>
+              <td data-col="Custom remote MCP">Yes, including Free (one connector). Team and Enterprise: an Owner adds it, then each person connects.</td>
+              <td data-col="Bot product">Claude Duet. Pro, Max, Ultra. Waitlist. US, India, Indonesia, Brazil, Japan. Custom MCP in Duet unconfirmed.</td>
+              <td data-col="Notes">Server must be public on port 443. Plan limits assume ordinary individual use.</td>
+            </tr>
+            <tr>
+              <th scope="row">Grok (xAI)</th>
+              <td data-col="Personal plan">Plus $8/mo. Premium $30/mo. Super $100/mo. Ultra $200/mo.</td>
+              <td data-col="Team plan">Teams: $30, $100, or $200 per seat. Business and Enterprise: admin adds connectors.</td>
+              <td data-col="Custom remote MCP">Yes. Custom connectors on grok.com. Business and Enterprise admins add them for the team. Public URL needed.</td>
+              <td data-col="Bot product">Grok Bot. Premium, Super, Ultra. Not Free or Plus.</td>
+              <td data-col="Notes">Grok CLI is included in paid tiers and supports remote HTTP MCP.</td>
+            </tr>
+            <tr>
+              <th scope="row">Gemini (Google)</th>
+              <td data-col="Personal plan">Google AI Pro $19.99/mo. Ultra $99.99/mo or $199.99/mo.</td>
+              <td data-col="Team plan">Gemini Enterprise Business edition from $21 per user. Google Workspace with Gemini.</td>
+              <td data-col="Custom remote MCP">Gemini app: personal Google accounts, US, 18+, English, History on. Work and school accounts: no. Business edition: admin adds an MCP server (pre-GA).</td>
+              <td data-col="Bot product">Tasks in Gemini. Free. Personal accounts. Not in the EEA, UK, Switzerland, or Nigeria. Custom MCP in Tasks unconfirmed.</td>
+              <td data-col="Notes">Business edition: teams up to 300. Gems can be shared. They don't carry the connection.</td>
+            </tr>
+            <tr>
+              <th scope="row">Muse (Meta)</th>
+              <td data-col="Personal plan">Free. Power $20/mo. Maximum $100/mo. Muse Code CLI: $5, $15, $50, or $200/mo.</td>
+              <td data-col="Team plan">None found.</td>
+              <td data-col="Custom remote MCP">Muse Code and the Model API: yes. The Muse app has no "add MCP server" setting.</td>
+              <td data-col="Bot product">Muse. Free, Power, Maximum.</td>
+              <td data-col="Notes">Not yet available in some regions (for example Malaysia). Limited testing.</td>
             </tr>
           </tbody>
         </table>

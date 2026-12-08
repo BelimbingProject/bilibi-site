@@ -126,6 +126,33 @@ table.fears tr + tr td, table.fears tr + tr th { border-top: 1px solid var(--lin
 table.fears th { width: 34%; font-weight: 600; background: var(--sunken); }
 @media (max-width: 640px) { table.fears th, table.fears td { display: block; width: auto; } table.fears td { border-top: none !important; padding-top: 0; } }
 
+table.plans { width: 100%; min-width: 760px; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); font-size: 14.5px; line-height: 1.45; color: var(--ink); }
+table.plans th, table.plans td { text-align: left; padding: 12px 14px; vertical-align: top; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+table.plans th:last-child, table.plans td:last-child { border-right: none; }
+table.plans thead th { background: var(--sunken); font-weight: 650; color: var(--ink-strong); }
+table.plans tbody th { background: var(--sunken); font-weight: 650; color: var(--ink-strong); position: sticky; left: 0; min-width: 8.5rem; z-index: 1; }
+@media (max-width: 640px) {
+  table.plans { min-width: 0; }
+  table.plans thead {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  table.plans tr { display: block; }
+  table.plans tr + tr { border-top: 1px solid var(--line-strong); }
+  table.plans th, table.plans td { display: block; width: auto; border-right: none; position: static; min-width: 0; }
+  table.plans td { border-bottom: none; padding-top: 0; }
+  table.plans td::before {
+    content: attr(data-col);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--brand-text);
+  }
+}
+
 ul.tight { margin: 0; padding-left: 20px; }
 ul.tight li { margin-bottom: 8px; }
 ul.tight li:last-child { margin-bottom: 0; }
