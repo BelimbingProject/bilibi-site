@@ -158,24 +158,23 @@ const description =
     </div>
   </section>
 
-  <section id="ai-plans" aria-labelledby="ai-plans-date">
+  <section id="ai-plans" aria-labelledby="ai-plans-h">
     <div class="wrap">
-      <p class="eyebrow" id="ai-plans-date">As of 8 Dec 2026</p>
-      <!-- TODO(copy): approve this sentence. Draft: "Plans may change." -->
-      <p class="small">Plans may change.</p>
-      <!--
-        TODO(copy): heading. Draft title: "Three ways to connect your AI bot".
-        TODO(copy): one intro sentence under that heading.
-        TODO(copy): "Flexibility and customisation" row.
-        TODO(copy): "When to use which" (personal, team, API).
-        TODO(copy): short privacy line (business/team plans and training; personal opt-out; API zero data retention and regional processing).
-        TODO(copy): heading for the provider table. Draft title: "Providers and models".
-        TODO(copy): note that "supported" means a documented custom remote MCP, not a tested Bilibi connection.
-        TODO(copy): note that the provider must reach a public Bilibi host (Claude: port 443).
-        TODO(copy): note that /ai/chat runs only while the bot is polling, and that always-on bot products are unconfirmed for that loop.
-        Draft wording for Kiat to approve: the first row of the plan table, the Shared row, and "Plans may change."
-      -->
-      <div class="table-scroll">
+      <div class="narrow">
+        <p class="eyebrow" id="ai-plans-date">As of 8 Dec 2026</p>
+        <p class="small">Plans may change.</p>
+        <h2 id="ai-plans-h">Three ways to connect your AI bot</h2>
+        <p>
+          Connect your AI to Bilibi through a personal plan, a team plan, or the API — then use that bot on your apps to get work done.
+        </p>
+        <p>
+          Personal: one person, flat monthly fee. Team: the company pays per seat. API: your harness and keys, pay per million tokens, nothing when idle.
+        </p>
+        <p class="small">
+          Business and team plans usually keep your data out of training. Personal plans often let you opt out. API plans can offer zero data retention and regional processing — check each provider.
+        </p>
+      </div>
+      <div class="table-scroll mt24">
         <table class="plans">
           <thead>
             <tr>
@@ -290,8 +289,18 @@ const description =
         </table>
       </div>
 
+      <div class="narrow mt24">
+        <h2 id="ai-providers-h">Providers and models</h2>
+        <p>
+          “Supported” means a documented custom remote MCP, not a tested Bilibi connection.
+        </p>
+        <p class="small">
+          The provider must reach a public Bilibi host (Claude: port 443).
+          <code>/ai/chat</code> runs only while the bot is polling; always-on bot products are unconfirmed for that loop.
+        </p>
+      </div>
       <div class="table-scroll mt24">
-        <table class="plans">
+        <table class="plans" aria-labelledby="ai-providers-h">
           <thead>
             <tr>
               <th scope="col">Provider</th>
