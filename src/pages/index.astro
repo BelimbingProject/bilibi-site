@@ -2,22 +2,34 @@
 import Base from '../layouts/Base.astro';
 
 const description =
-  'Use AI and Bilibi to multiply your business productivity. Build the business applications you need. MIT licensed.';
+  'Connect your AI to Bilibi to get work done. Everything you can do on the apps, AI can as well. MIT licensed.';
 ---
 
-<Base title="Bilibi: the business productivity tool for the age of AI" description={description}>
+<Base title="Bilibi - the business productivity tool" description={description}>
   <!-- Hero -->
   <div class="hero">
     <div class="wrap"><div class="hero-inner">
-      <p class="eyebrow">Bilibi is the business productivity tool</p>
-      <h1>Use AI + Bilibi to Multiply Productivity</h1>
-      <p class="lede">
-        and to derive joy.
+      <h1 class="hero-title" aria-label="AI plus Bilibi equals productivity plus joy">
+        <span class="hero-title-static">AI + Bilibi equals productivity + joy</span>
+        <span class="hero-stage" data-stage="b" aria-hidden="true" hidden>
+          <span class="hero-line" data-letters="AI + Bilibi"></span>
+          <span class="hero-op" data-letters="equals"></span>
+          <span class="hero-line" data-letters="productivity + joy"></span>
+        </span>
+        <span class="hero-stage" data-stage="d" aria-hidden="true" hidden>
+          <span class="hero-inline">
+            <span class="hero-part" data-letters="AI &amp; Bilibi"></span>
+            <span class="hero-op hero-op-inline" data-letters="is"></span>
+            <span class="hero-part" data-letters="productivity &amp; joy"></span>
+          </span>
+        </span>
+      </h1>
+      <p>Connect your AI to Bilibi to get work done.</p>
+      <p>
+        Bilibi allows you to turn domain knowledge into applications, but more importantly, everything you can do on the apps, AI can as well.
       </p>
-      <p>Bilibi is a platform that lets you build any business application.</p>
       <ul>
-        <li>Bilibi handles security, authentication, audit, UI components, emails, wiring and plumbing for enterprise-grade software.</li>       
-        <li>Transform your domain knowledge into applications.</li>
+        <li>Bilibi covers security, auth, audit, UI, email, and the plumbing.</li>
         <li>MIT licensed: you own what you build.</li>
       </ul>
       <p class="hero-note">
@@ -27,18 +39,63 @@ const description =
     </div></div>
   </div>
 
-  <section aria-labelledby="who-h">
-    <div class="wrap"><div class="narrow">
-      <p class="eyebrow" id="who-h">Who am I</p>
-      <p>
-        I am Kiat. I love programming. I studied computer engineering in the late 80s, but I didn't get into programming as a career until 2008.
-        In that year, I came to know Magento and started serious programming. I worked on Magento, and later OpenMage until February 2025.
-        By then, AI coding agents had become too good to ignore. I needed to take time off to understand AI in general. I started the Belimbing Project to apply what I learned over the years working
-        as a programmer, to build a business application platform that's bendable like Magento/OpenMage.
-        The name comes from Bukit Belimbing, a small industrial area in Malaysia with about a hundred small and medium businesses.
-      </p>
-    </div></div>
-  </section>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const title = document.querySelector('.hero-title');
+    if (title && !reduceMotion) {
+      title.classList.add('hero-title-animated');
+
+      const splitStageLetters = (stage) => {
+        let i = 0;
+        stage.querySelectorAll('[data-letters]').forEach((el) => {
+          const text = el.getAttribute('data-letters') ?? '';
+          el.replaceChildren(
+            ...[...text].map((ch) => {
+              const span = document.createElement('span');
+              span.className = 'hero-char';
+              span.textContent = ch === ' ' ? '\u00a0' : ch;
+              span.style.animationDelay = `${40 + i * 32}ms`;
+              i += 1;
+              return span;
+            }),
+          );
+        });
+        return 40 + Math.max(i - 1, 0) * 32 + 520;
+      };
+
+      const stageB = title.querySelector('[data-stage="b"]');
+      const stageD = title.querySelector('[data-stage="d"]');
+      const durationB = splitStageLetters(stageB);
+      const durationD = splitStageLetters(stageD);
+      const PAUSE_AFTER_B_MS = 10_000;
+      const PAUSE_AFTER_D_MS = 10_000;
+
+      const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      const playStage = async (stage, durationMs) => {
+        const other = stage === stageB ? stageD : stageB;
+        other.hidden = true;
+        other.classList.remove('is-active', 'is-animating');
+        stage.hidden = false;
+        stage.classList.add('is-active');
+        stage.classList.remove('is-animating');
+        void stage.offsetWidth;
+        stage.classList.add('is-animating');
+        await wait(durationMs);
+      };
+
+      const loop = async () => {
+        while (true) {
+          await playStage(stageB, durationB);
+          await wait(PAUSE_AFTER_B_MS);
+          await playStage(stageD, durationD);
+          await wait(PAUSE_AFTER_D_MS);
+        }
+      };
+
+      loop();
+    }
+  </script>
 
   <section id="ai-wave" aria-labelledby="ai-wave-h">
     <div class="wrap">
@@ -56,376 +113,6 @@ const description =
       </div>
     </div>
   </section>
-
-  <section id="ai-plans" aria-labelledby="ai-plans-date">
-    <div class="wrap">
-      <p class="eyebrow" id="ai-plans-date">As of 8 Dec 2026</p>
-      <!-- TODO(copy): approve this sentence. Draft: "Plans may change." -->
-      <p class="small">Plans may change.</p>
-      <!--
-        TODO(copy): heading. Draft title: "Three ways to connect your AI bot".
-        TODO(copy): one intro sentence under that heading.
-        TODO(copy): "Flexibility and customisation" row.
-        TODO(copy): "When to use which" (personal, team, API).
-        TODO(copy): short privacy line (business/team plans and training; personal opt-out; API zero data retention and regional processing).
-        TODO(copy): heading for the provider table. Draft title: "Providers and models".
-        TODO(copy): note that "supported" means a documented custom remote MCP, not a tested Bilibi connection.
-        TODO(copy): note that the provider must reach a public Bilibi host (Claude: port 443).
-        TODO(copy): note that /ai/chat runs only while the bot is polling, and that always-on bot products are unconfirmed for that loop.
-        Draft wording for Kiat to approve: the first row of the plan table, the Shared row, and "Plans may change."
-      -->
-      <div class="table-scroll">
-        <table class="plans">
-          <thead>
-            <tr>
-              <th scope="col"></th>
-              <th scope="col">Personal plan</th>
-              <th scope="col">Team plan</th>
-              <th scope="col">API</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Plan</th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>One person</li>
-                  <li>That person pays a flat monthly fee</li>
-                  <li>Usage resets on a time window</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>Several people, one seat each</li>
-                  <li>The company pays per seat</li>
-                  <li>Each seat has its own limits</li>
-                </ul>
-              </td>
-              <td data-col="API">
-                <ul>
-                  <li>Your harness, keys, and models</li>
-                  <li>You pay per million tokens</li>
-                  <li>Nothing to pay when idle</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Cost</th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>$20–$30/mo</li>
-                  <li>Heavier plans $100–$200/mo</li>
-                  <li>ChatGPT Pro $100, $200, or $500/mo</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>Claude Team Standard $25/mo</li>
-                  <li>Claude Team Standard $20/mo annual</li>
-                  <li>Claude Team Premium $125/mo</li>
-                  <li>Claude Team Premium $100/mo annual</li>
-                  <li>Claude Team minimum 2 seats</li>
-                  <li>ChatGPT Business Standard $25/mo</li>
-                  <li>ChatGPT Business Standard $20/mo annual</li>
-                  <li>ChatGPT Business Premium $125/mo</li>
-                  <li>ChatGPT Business Premium $100/mo annual</li>
-                  <li>Grok Teams $30, $100, or $200 per seat</li>
-                </ul>
-              </td>
-              <td data-col="API">
-                <ul>
-                  <li>Per million tokens</li>
-                  <li>$0 when idle</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">try.bilibi.app</th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>Yes, with plan limits</li>
-                  <li>ChatGPT Plus: not documented</li>
-                  <li>ChatGPT Pro: read/fetch only</li>
-                  <li>Gemini app: personal Google account, US</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>Yes</li>
-                  <li>ChatGPT Business: an admin adds it</li>
-                  <li>Claude Team: an admin adds it</li>
-                  <li>Each person signs in</li>
-                </ul>
-              </td>
-              <td data-col="API">
-                <ul>
-                  <li>Yes</li>
-                  <li>On-prem is optional</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Shared</th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>Instructions and files are shared</li>
-                  <li>The connection is not shared</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>Instructions and files are shared</li>
-                  <li>The connection is not shared</li>
-                  <li>Each person signs in</li>
-                </ul>
-              </td>
-              <td data-col="API">
-                <ul>
-                  <li>Only what you build</li>
-                </ul>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="table-scroll mt24">
-        <table class="plans">
-          <thead>
-            <tr>
-              <th scope="col">Provider</th>
-              <th scope="col">Personal plan</th>
-              <th scope="col">Team plan</th>
-              <th scope="col">Custom remote MCP</th>
-              <th scope="col">Bot product</th>
-              <th scope="col">Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">ChatGPT (OpenAI)</a></th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>Plus $20/mo</li>
-                  <li>Pro $100, $200, or $500/mo</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>Business Standard $25/mo</li>
-                  <li>Business Standard $20/mo annual per seat</li>
-                  <li>Business Premium $125/mo</li>
-                  <li>Business Premium $100/mo annual</li>
-                  <li>Enterprise/Edu by sales</li>
-                </ul>
-              </td>
-              <td data-col="Custom remote MCP">
-                <ul>
-                  <li>Business and Enterprise/Edu: read and write</li>
-                  <li>Pro: read/fetch only</li>
-                  <li>Plus: not documented</li>
-                  <li>Free and Go: not listed</li>
-                </ul>
-              </td>
-              <td data-col="Bot product">
-                <ul>
-                  <li>ChatGPT dots</li>
-                  <li>Plus, Pro, Business, Enterprise</li>
-                </ul>
-              </td>
-              <td data-col="Notes">
-                <ul>
-                  <li>Codex in Plus and Pro supports remote MCP</li>
-                  <li>Custom GPTs can't hold an MCP connection</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://claude.com/pricing">Claude (Anthropic)</a></th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>Pro $20/mo</li>
-                  <li>Pro $17/mo annual</li>
-                  <li>Max $100/mo</li>
-                  <li>Ultra $200/mo</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>Standard $25/mo</li>
-                  <li>Standard $20/mo annual</li>
-                  <li>Premium $125/mo</li>
-                  <li>Premium $100/mo annual</li>
-                  <li>Minimum 2 seats</li>
-                  <li>Enterprise by sales</li>
-                </ul>
-              </td>
-              <td data-col="Custom remote MCP">
-                <ul>
-                  <li>Yes, including Free</li>
-                  <li>Free: one connector</li>
-                  <li>Team and Enterprise: an Owner adds it</li>
-                  <li>Each person connects</li>
-                </ul>
-              </td>
-              <td data-col="Bot product">
-                <ul>
-                  <li>Claude Duet</li>
-                  <li>Pro, Max, Ultra</li>
-                  <li>Waitlist</li>
-                  <li>US, India, Indonesia, Brazil, Japan</li>
-                  <li>Custom MCP in Duet unconfirmed</li>
-                </ul>
-              </td>
-              <td data-col="Notes">
-                <ul>
-                  <li>Server must be public on port 443</li>
-                  <li>Plan limits assume ordinary individual use</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://grok.com/pricing">Grok (xAI)</a></th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>Plus $8/mo</li>
-                  <li>Premium $30/mo</li>
-                  <li>Super $100/mo</li>
-                  <li>Ultra $200/mo</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>Teams $30, $100, or $200 per seat</li>
-                  <li>Business and Enterprise: admin adds connectors</li>
-                </ul>
-              </td>
-              <td data-col="Custom remote MCP">
-                <ul>
-                  <li>Yes</li>
-                  <li>Custom connectors on grok.com</li>
-                  <li>Business and Enterprise admins add them for the team</li>
-                  <li>Public URL needed</li>
-                </ul>
-              </td>
-              <td data-col="Bot product">
-                <ul>
-                  <li>Grok Bot</li>
-                  <li>Premium, Super, Ultra</li>
-                  <li>Not Free or Plus</li>
-                </ul>
-              </td>
-              <td data-col="Notes">
-                <ul>
-                  <li>Grok CLI is included in paid tiers</li>
-                  <li>Grok CLI supports remote HTTP MCP</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://gemini.google/us/subscriptions/">Gemini (Google)</a></th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>Google AI Pro $19.99/mo</li>
-                  <li>Ultra $99.99/mo or $199.99/mo</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>Gemini Enterprise Business edition from $21 per user</li>
-                  <li>Google Workspace with Gemini</li>
-                </ul>
-              </td>
-              <td data-col="Custom remote MCP">
-                <ul>
-                  <li>Gemini app: personal Google accounts</li>
-                  <li>US, 18+, English, History on</li>
-                  <li>Work and school accounts: no</li>
-                  <li>Business edition: admin adds an MCP server (pre-GA)</li>
-                </ul>
-              </td>
-              <td data-col="Bot product">
-                <ul>
-                  <li>Tasks in Gemini</li>
-                  <li>Free</li>
-                  <li>Personal accounts</li>
-                  <li>Not in the EEA, UK, Switzerland, or Nigeria</li>
-                  <li>Custom MCP in Tasks unconfirmed</li>
-                </ul>
-              </td>
-              <td data-col="Notes">
-                <ul>
-                  <li>Business edition: teams up to 300</li>
-                  <li>Gems can be shared</li>
-                  <li>Gems don't carry the connection</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://www.meta.com/help/subscriptions/1021145227643680/">Muse (Meta)</a></th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>Free</li>
-                  <li>Power $20/mo</li>
-                  <li>Maximum $100/mo</li>
-                  <li>Muse Code CLI $5, $15, $50, or $200/mo</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>None found</li>
-                </ul>
-              </td>
-              <td data-col="Custom remote MCP">
-                <ul>
-                  <li>Muse Code and the Model API: yes</li>
-                  <li>The Muse app has no "add MCP server" setting</li>
-                </ul>
-              </td>
-              <td data-col="Bot product">
-                <ul>
-                  <li>Muse</li>
-                  <li>Free, Power, Maximum</li>
-                </ul>
-              </td>
-              <td data-col="Notes">
-                <ul>
-                  <li>Not yet available in some regions (for example Malaysia)</li>
-                  <li>Limited testing</li>
-                </ul>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="domains" aria-labelledby="domains-h">
-    <div class="wrap">
-      <div class="narrow">
-        <p class="eyebrow">Domains</p>
-        <h2 id="domains-h">Ready-made business areas</h2>
-        <p>
-          I have built a few applications, called Domains, on Bilibi. You can install them and use them as they are.
-          You can build on top of them, or change them to fit your business.
-        </p>
-        <p>
-          You can also build new Domains. Open source them to share with other businesses, or keep them private. Either way, it is yours.
-        </p>
-      </div>
-      <div class="domains">
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-finance"><h3>Finance</h3><p class="muted">Bookkeeping on one ledger: invoices, bills, bank reconciliation, fixed assets, SST and Malaysian e-invoices.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-factory"><h3>Factory</h3><p class="muted">Inventory, products with formulas and routings, and production orders.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-commerce"><h3>Commerce</h3><p class="muted">Quotations, sales orders and delivery orders.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-supply-chain"><h3>Supply Chain</h3><p class="muted">Suppliers, purchase requests, purchase orders and goods received.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-people"><h3>People</h3><p class="muted">Employment records, attendance, leave, claims, skills, training, performance and payroll.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-people-connector"><h3>People Connector</h3><p class="muted">Connects your People records to an outside provider and keeps them in step.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi"><h3>Your Domain</h3><p class="muted">The work only your business does. Build it, then share it or keep it private.</p><span class="go">Start from the platform →</span></a>
-      </div>
-    </div>
-  </section>
-
 
   <!-- AI & security -->
   <section id="control" aria-labelledby="control-h">
@@ -471,6 +158,189 @@ const description =
     </div>
   </section>
 
+  <section id="ai-plans" aria-labelledby="ai-plans-h">
+    <div class="wrap">
+      <div class="narrow">
+        <p class="eyebrow" id="ai-plans-date">As of 8 Dec 2026</p>
+        <p class="small">Plans may change.</p>
+        <h2 id="ai-plans-h">Three ways to connect your AI bot</h2>
+        <p>
+          Connect your AI to Bilibi through a personal plan, a team plan, or the API.
+        </p>
+        <ul class="tight">
+          <li>Personal: one person, flat monthly fee.</li>
+          <li>Team: the company pays per seat.</li>
+          <li>API: your harness and keys, pay per million tokens, nothing when idle.</li>
+        </ul>
+        <p class="small">
+          Business and team plans usually keep your data out of training. Personal plans often let you opt out. API plans can offer zero data retention and regional processing — check each provider.
+        </p>
+      </div>
+      <div class="table-scroll mt24">
+        <table class="plans">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Personal plan</th>
+              <th scope="col">Team plan</th>
+              <th scope="col">API</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Plan</th>
+              <td data-col="Personal plan">
+                <ul>
+                  <li>One person</li>
+                  <li>That person pays a flat monthly fee</li>
+                  <li>Usage resets on a time window</li>
+                </ul>
+              </td>
+              <td data-col="Team plan">
+                <ul>
+                  <li>Several people, one seat each</li>
+                  <li>The company pays per seat</li>
+                  <li>Each seat has its own limits</li>
+                </ul>
+              </td>
+              <td data-col="API">
+                <ul>
+                  <li>Your harness, keys, and models</li>
+                  <li>You pay per million tokens</li>
+                  <li>Nothing to pay when idle</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Cost</th>
+              <td data-col="Personal plan">
+                <ul>
+                  <li>$20–$30/mo</li>
+                  <li>Heavier plans $100–$200/mo</li>
+                </ul>
+              </td>
+              <td data-col="Team plan">
+                <ul>
+                  <li>Claude Team Standard $25/mo ($20 annual), Premium $125/mo ($100 annual)</li>
+                  <li>ChatGPT Business Standard $25/mo ($20 annual), Premium $125/mo ($100 annual)</li>
+                  <li>Grok Teams $30, $100, or $200 per seat</li>
+                </ul>
+              </td>
+              <td data-col="API">
+                <ul>
+                  <li>Per million tokens</li>
+                  <li>$0 when idle</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="narrow mt24">
+        <h2 id="ai-bots-h">Bots offering from providers</h2>
+        <p>
+          Provider bot products you can point at Bilibi. Custom MCP in some bots is still unconfirmed.
+        </p>
+        <p class="small">
+          <code>/ai/chat</code> runs only while the bot is polling; always-on bot products are unconfirmed for that loop.
+        </p>
+      </div>
+      <div class="table-scroll mt24">
+        <table class="plans" aria-labelledby="ai-bots-h">
+          <thead>
+            <tr>
+              <th scope="col">Provider</th>
+              <th scope="col">Bot</th>
+              <th scope="col">Plans</th>
+              <th scope="col">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">ChatGPT (OpenAI)</a></th>
+              <td data-col="Bot">ChatGPT dots</td>
+              <td data-col="Plans">
+                <ul>
+                  <li>Plus, Pro, Business, Enterprise</li>
+                </ul>
+              </td>
+              <td data-col="Notes">
+                <ul>
+                  <li>Codex in Plus and Pro supports remote MCP</li>
+                  <li>Custom GPTs can't hold an MCP connection</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://claude.com/pricing">Claude (Anthropic)</a></th>
+              <td data-col="Bot">Claude Duet</td>
+              <td data-col="Plans">
+                <ul>
+                  <li>Pro, Max, Ultra</li>
+                </ul>
+              </td>
+              <td data-col="Notes">
+                <ul>
+                  <li>Waitlist</li>
+                  <li>US, India, Indonesia, Brazil, Japan</li>
+                  <li>Custom MCP in Duet unconfirmed</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://grok.com/pricing">Grok (xAI)</a></th>
+              <td data-col="Bot">Grok Bot</td>
+              <td data-col="Plans">
+                <ul>
+                  <li>Premium, Super, Ultra</li>
+                  <li>Not Free or Plus</li>
+                </ul>
+              </td>
+              <td data-col="Notes">
+                <ul>
+                  <li>Grok CLI is included in paid tiers</li>
+                  <li>Grok CLI supports remote HTTP MCP</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://gemini.google/us/subscriptions/">Gemini (Google)</a></th>
+              <td data-col="Bot">Tasks in Gemini</td>
+              <td data-col="Plans">
+                <ul>
+                  <li>Free</li>
+                  <li>Personal accounts</li>
+                </ul>
+              </td>
+              <td data-col="Notes">
+                <ul>
+                  <li>Not in the EEA, UK, Switzerland, or Nigeria</li>
+                  <li>Custom MCP in Tasks unconfirmed</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="https://www.meta.com/help/subscriptions/1021145227643680/">Muse (Meta)</a></th>
+              <td data-col="Bot">Muse</td>
+              <td data-col="Plans">
+                <ul>
+                  <li>Free, Power, Maximum</li>
+                </ul>
+              </td>
+              <td data-col="Notes">
+                <ul>
+                  <li>Not yet available in some regions (for example Malaysia)</li>
+                  <li>Limited testing</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <!-- Get started -->
   <section id="start" aria-labelledby="start-h">
     <div class="wrap">
@@ -497,6 +367,44 @@ const description =
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="domains" aria-labelledby="domains-h">
+    <div class="wrap">
+      <div class="narrow">
+        <p class="eyebrow">Domains</p>
+        <h2 id="domains-h">Ready-made business areas</h2>
+        <p>
+          I have built a few applications, called Domains, on Bilibi. You can install them and use them as they are.
+          You can build on top of them, or change them to fit your business.
+        </p>
+        <p>
+          You can also build new Domains. Open source them to share with other businesses, or keep them private. Either way, it is yours.
+        </p>
+      </div>
+      <div class="domains">
+        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-finance"><h3>Finance</h3><p class="muted">Bookkeeping on one ledger: invoices, bills, bank reconciliation, fixed assets, SST and Malaysian e-invoices.</p><span class="go">View on GitHub →</span></a>
+        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-factory"><h3>Factory</h3><p class="muted">Inventory, products with formulas and routings, and production orders.</p><span class="go">View on GitHub →</span></a>
+        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-commerce"><h3>Commerce</h3><p class="muted">Quotations, sales orders and delivery orders.</p><span class="go">View on GitHub →</span></a>
+        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-supply-chain"><h3>Supply Chain</h3><p class="muted">Suppliers, purchase requests, purchase orders and goods received.</p><span class="go">View on GitHub →</span></a>
+        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-people"><h3>People</h3><p class="muted">Employment records, attendance, leave, claims, skills, training, performance and payroll.</p><span class="go">View on GitHub →</span></a>
+        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-people-connector"><h3>People Connector</h3><p class="muted">Connects your People records to an outside provider and keeps them in step.</p><span class="go">View on GitHub →</span></a>
+        <a class="card domain" href="https://github.com/BelimbingProject/bilibi"><h3>Your Domain</h3><p class="muted">The work only your business does. Build it, then share it or keep it private.</p><span class="go">Start from the platform →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-h">
+    <div class="wrap"><div class="narrow">
+      <p class="eyebrow" id="who-h">Who am I</p>
+      <p>
+        I am Kiat. I love programming. I studied computer engineering in the late 80s, but I didn't get into programming as a career until 2008.
+        In that year, I came to know Magento and started serious programming. I worked on Magento, and later OpenMage until February 2025.
+        By then, AI coding agents had become too good to ignore. I needed to take time off to understand AI in general. I started the Belimbing Project to apply what I learned over the years working
+        as a programmer, to build a business application platform that's bendable like Magento/OpenMage.
+        The name comes from Bukit Belimbing, a small industrial area in Malaysia with about a hundred small and medium businesses.
+      </p>
+    </div></div>
   </section>
   <script is:inline src="/copy.js" defer></script>
 </Base>
