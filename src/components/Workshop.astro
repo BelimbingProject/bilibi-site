@@ -1,0 +1,149 @@
+<figure class="workshop">
+  <img src="/workshop.webp" width="1254" height="1254" fetchpriority="high"
+    alt="A workshop owner fits a tray at her bench. A job slip is checked off as a folded carton is sealed for dispatch." />
+
+  <!-- The foreground uses the illustration's own perspective and paper ground.
+       The authored frame is the complete job, even without JavaScript. -->
+  <svg class="dispatch" viewBox="0 0 1254 410" aria-hidden="true" stroke="#273c2b"
+    stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <defs>
+      <pattern id="fibres" patternUnits="userSpaceOnUse" width="47" height="31">
+        <path d="M3 8l3 1m16 13h2M37 5l-1 2m5 12h1M9 28h1M29 12h1"
+          stroke="#794926" opacity=".32" stroke-width="2" />
+        <path d="M12 10h2m22 17l3 -1M5 19h1m14 -15h1" stroke="#fff3cd" stroke-width="2" opacity=".5" />
+      </pattern>
+      <linearGradient id="roller" x1="0" x2="1" y1="0" y2=".16">
+        <stop stop-color="#858668" />
+        <stop offset=".34" stop-color="#eee2b9" />
+        <stop offset="1" stop-color="#a29d76" />
+      </linearGradient>
+    </defs>
+
+    <!-- The intake pad, pencil and job slip. -->
+    <g transform="rotate(-9 162 222)">
+      <rect x="64" y="95" width="210" height="267" rx="10" stroke="none" fill="#774924" opacity=".2" />
+      <rect x="57" y="85" width="210" height="267" rx="10" fill="#773f4c" />
+      <path d="M73 109H249V333H73Z" fill="#d9b78a" />
+      <path d="M74 120H248V327H74Z" fill="#f3dfbc" />
+      <g id="order-slip">
+        <path d="M74 93H248V292L216 320H74Z" fill="#fff9df" />
+        <path d="M216 320V291H248" fill="#dac39a" />
+        <path d="M94 145H169" stroke-width="11" />
+        <path d="M201 135H228V155H201Z" fill="#ae6654" stroke="none" />
+        <path d="M94 176H227M94 199H168M202 199H227M94 221H151M202 221H227"
+          stroke="#867955" stroke-width="5" />
+        <g id="order-stamp" transform="rotate(-9 158 266)" fill="none" stroke="#794157">
+          <ellipse cx="158" cy="266" rx="47" ry="31" stroke-width="6" />
+          <path d="M137 264l15 14 30 -25" stroke-width="9" />
+        </g>
+      </g>
+      <path d="M117 114V88Q117 80 133 80H145A17 17 0 0 1 179 80H191Q207 80 207 88V114Z" fill="#b29a60" />
+      <path d="M128 102H195" stroke="#f5e3a6" />
+      <circle cx="162" cy="80" r="5" fill="#273c2b" />
+    </g>
+    <g transform="translate(296 105) rotate(7)">
+      <path d="M0 0H17V177L8 210 0 177Z" fill="#f0be78" />
+      <path d="M0 12H17V175H0Z" fill="#486147" />
+      <path d="M7 18V165" stroke="#d2c689" stroke-width="2" />
+      <path d="M5 198H11L8 210Z" fill="#273c2b" />
+    </g>
+
+    <!-- A single row of rollers leads from the packing bench to dispatch. -->
+    <path d="M296 349H1070L1207 250 1208 266 1076 362H312Z" fill="#645533" opacity=".22" stroke="none" />
+    <path d="M308 308L435 211H1185L1058 308Z" fill="#324731" />
+    {Array.from({length: 16}, (_, i) => (
+      <path transform={`translate(${i*46} 0)`} d="M326 303L439 218H481L368 303Z"
+        fill="url(#roller)" stroke-width="3" />
+    ))}
+    <path d="M1058 308L1185 211V252L1058 348Z" fill="#203628" />
+    <rect x="305" y="304" width="757" height="44" rx="9" fill="#435a3b" />
+    <path d="M315 311H1052" stroke="#baa974" stroke-width="5" />
+    {Array.from({length: 8}, (_, i) => (
+      <circle cx={334+i*100} cy="328" r="6" stroke-width="3" fill="#d8c997" />
+    ))}
+    <path d="M977 340V295L1101 202H1183L1056 298V340Z" fill="#804452" opacity=".95" />
+    <path d="M995 310H1038M1023 298L1038 310 1023 322" stroke="#ffedbc" stroke-width="6" fill="none" />
+
+    <!-- The box is drawn at its packing position, 430 units from the stop. -->
+    <g id="parcel" transform="translate(430 0)">
+      <path d="M380 285L488 209H723L627 285Z" stroke="none" fill="#1c301c" opacity=".55" />
+      <polygon id="side" points="622,145 706,91 706,221 622,275" fill="#ac693d" />
+      <g id="walls">
+        <path d="M410 145H622V275H410Z" fill="#eeb56d" />
+        <path d="M410 145H622V275H410Z" fill="url(#fibres)" stroke="none" />
+        <path d="M418 154V267H611" fill="none" stroke="#ffe0a1" stroke-width="5" />
+        <g id="shipping-label">
+          <rect x="436" y="169" width="110" height="76" rx="3" fill="#fff4d6" stroke-width="2" />
+          <path d="M450 182H492M450 196H520" stroke-width="5" />
+          <path d="M451 211V232M461 211V232M478 211V232M502 211V232M526 211V232" />
+          <path d="M469 213V230M490 213V230M514 213V230" stroke-width="8" />
+        </g>
+        <path d="M571 236V206M562 215L571 205 580 215M597 236V206M588 215L597 205 606 215M562 245H606"
+          fill="none" stroke="#694128" stroke-width="5" />
+      </g>
+      <g id="lid">
+        <path d="M410 145L494 91H706L622 145Z" fill="#614328" />
+        <path d="M494 91V145H410Z" fill="#946139" />
+        <polygon id="left-flap" points="410,145 494,91 562,91 478,145" fill="#ca8348" />
+        <polygon id="right-flap" points="622,145 706,91 638,91 554,145" fill="#da9a57" />
+        <polygon id="back-flap" points="494,91 706,91 664,118 452,118" fill="#eab16c" />
+        <polygon id="front-flap" points="410,145 622,145 664,118 452,118" fill="#ffd393" />
+        <g id="seal" stroke="none">
+          <path d="M435 129L469 107H681L647 129Z" fill="#934754" />
+          <path d="M447 123L464 112H672L655 123Z" fill="#b86765" />
+        </g>
+        <path id="tape-end" d="M647 129L681 107V152L647 174Z" fill="#723444" stroke="none" />
+      </g>
+    </g>
+  </svg>
+
+  <button type="button" hidden aria-label="Pause workshop animation">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path class="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z" />
+      <path class="play" d="M6 3L21 12 6 21Z" />
+      <path class="replay" d="M4 10A8 8 0 1 1 6 18M4 4V10H10" fill="none" stroke="currentColor"
+        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+</figure>
+<script is:inline src="/workshop.js" defer></script>
+
+<style>
+  .workshop {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    color: var(--ink);
+    border-radius: .75rem;
+    overflow: clip;
+    background: #fbefd7;
+  }
+  img { display: block; width: 100%; height: auto; }
+  .dispatch { position: absolute; bottom: 0; left: 0; width: 100%; }
+  button {
+    position: absolute;
+    top: .4rem;
+    left: .4rem;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+  }
+  button:focus-visible { outline-offset: -3px; }
+  button:hover { background: var(--paper); }
+  button svg { display: block; margin: auto; }
+  button path { display: none; }
+  button[data-state="running"] .pause,
+  button[data-state="paused"] .play,
+  button[data-state="done"] .replay { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    button { display: none; }
+  }
+  @media (max-width: 53rem) {
+    .workshop { width: min(100%, 32rem); margin: 2.5rem auto 0; }
+  }
+</style>
