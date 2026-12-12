@@ -200,9 +200,12 @@ dt { font-weight: 600; }
 #start .split p { margin-bottom: 1.35rem; }
 #start .btn:hover { background: #351c30; color: white; }
 #about { grid-template-columns: 40% 52%; align-items: start; }
-#about h2 {
-  font: 600 clamp(2.5rem, 4vw, 3.5rem)/1.06 'Instrument Sans', system-ui, sans-serif;
-  letter-spacing: -.045em;
+#about strong {
+  display: block;
+  max-width: 34ch;
+  text-wrap: balance;
+  font-weight: 650;
+  color: var(--ink);
 }
 .cmd-box {
   background: var(--ink);
