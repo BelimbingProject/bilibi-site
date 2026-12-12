@@ -43,7 +43,7 @@ a:hover { text-decoration-thickness: 2px; }
 .skip:focus { top: 1rem; }
 .wrap { margin-inline: auto; width: min(88%, 1240px); }
 .masthead, footer, nav, .wordmark, .actions, .btn { display: flex; align-items: center; }
-.masthead { justify-content: space-between; min-height: 96px; border-bottom: 1px solid var(--rule); }
+.masthead { justify-content: space-between; min-height: 96px; }
 .wordmark { gap: 10px; font-size: 2.1rem; letter-spacing: -.06em; font-weight: 700; }
 .wordmark, nav a, .btn, .domain { text-decoration: none; }
 nav { gap: 2.3rem; font-size: 1rem; }
@@ -107,13 +107,12 @@ section { padding-block: clamp(3.75rem, 6vw, 6rem); }
   text-transform: uppercase;
 }
 #domains, #start { background: var(--sage); }
-.intro, .split { display: grid; grid-template-columns: 42% 50%; justify-content: space-between; }
-.intro { align-items: end; }
+.split { display: grid; grid-template-columns: 42% 50%; justify-content: space-between; }
 .domains {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  margin-top: 3rem;
-  border-bottom: 1px solid var(--rule);
+  gap: .75rem 1.25rem;
+  margin-top: 2rem;
 }
 .domain {
   display: grid;
@@ -121,12 +120,8 @@ section { padding-block: clamp(3.75rem, 6vw, 6rem); }
   align-items: center;
   align-content: start;
   gap: 1rem;
-  padding: 2rem;
-  border-top: 1px solid var(--rule);
+  padding: 1.5rem;
   font-weight: 400;
-}
-@media (min-width: 68.01rem) {
-  .domain:not(:nth-child(3n+1)) { border-left: 1px solid var(--rule); }
 }
 .domain p { grid-column: 1/-1; font-size: 1.025rem; color: var(--body); }
 .domain:hover { background: var(--paper); }
@@ -134,8 +129,7 @@ section { padding-block: clamp(3.75rem, 6vw, 6rem); }
 .build { margin-top: 2rem; }
 .build a { display: inline-block; }
 #control .split > div:first-child, #ai-plans .split > div:first-child { max-width: 40ch; }
-details, dl > div { border-top: 1px solid var(--rule); }
-details:last-child, dl { border-bottom: 1px solid var(--rule); }
+#control details + details { border-top: 1px solid var(--rule); }
 summary {
   display: flex;
   align-items: center;
@@ -153,8 +147,7 @@ summary::after { content: '+'; font-weight: 400; font-size: 1.6rem; line-height:
 details[open] > summary::after { content: '−'; }
 summary:hover { color: #477437; }
 details p { margin-bottom: 1.25rem; }
-#ai-plans { border-top: 1px solid var(--rule); }
-dl > div { display: grid; grid-template-columns: 28% auto; padding-block: 1.25rem; }
+dl > div { display: grid; grid-template-columns: 28% auto; padding-block: .65rem; }
 dt { font-weight: 600; }
 .comparison { margin-top: 3rem; }
 .comparison h3 { margin-top: 2rem; }
@@ -163,7 +156,8 @@ dt { font-weight: 600; }
 .plans th { background: var(--sage); }
 .plans ul { padding-left: 1em; margin: 0; }
 .plans li + li { margin-top: .4em; }
-#start h2 { margin-bottom: 3rem; }
+#start h2 { margin-bottom: 1rem; }
+#start .start-intro { max-width: 60ch; margin-bottom: 2.5rem; }
 #start h3 { font-size: 1.7rem; }
 #start p { margin-bottom: 1.35rem; }
 .cmd-box {
@@ -187,7 +181,7 @@ dt { font-weight: 600; }
 }
 .copy:hover { background: white; }
 .copy:focus-visible { outline-color: white; }
-footer { border-top: 1px solid var(--rule); gap: 1.5rem; padding-block: 2.5rem; font-size: 1rem; }
+footer { gap: 1.5rem; padding-block: 2.5rem; font-size: 1rem; }
 footer span { margin-right: auto; }
 .narrow { max-width: 720px; }
 
@@ -199,9 +193,6 @@ footer span { margin-right: auto; }
   .wrap { width: 92%; }
   .btn { padding-inline: 16px; gap: 8px; font-size: .95rem; }
   .domains { grid-template-columns: repeat(2, 1fr); }
-  @media (min-width: 40.01rem) {
-    .domain:nth-child(even) { border-left: 1px solid var(--rule); }
-  }
   .domain { padding: 1.5rem; }
   .actions { gap: 10px; }
   nav { gap: 1.35rem; }
@@ -217,8 +208,7 @@ footer span { margin-right: auto; }
   .hero p { margin: 1.25em auto; }
   .actions { justify-content: center; }
   .hero img { width: min(95%, 430px); margin: 1.75rem auto 0; }
-  .split, .intro { grid-template-columns: 1fr; gap: 2rem; }
-  .intro { gap: 1rem; }
+  .split { grid-template-columns: 1fr; gap: 2rem; }
   .domains { margin-top: 2rem; }
   .plans thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .plans, .plans tbody, .plans tr, .plans th, .plans td { display: block; }

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import GitHubIcon from '../components/GitHubIcon.astro';
 import PlanTables from '../components/PlanTables.astro';
 
-const description = 'Bilibi is the missing partner for AI to deliver its promise for business.';
+const description = 'Bilibi is the missing tool AI needs to do real business work.';
 const contact = 'https://www.linkedin.com/in/ngkiatsiong/';
 const source = 'https://github.com/BelimbingProject/bilibi';
 const installer = 'https://github.com/BelimbingProject/bilibi-app-maker';
@@ -57,13 +57,8 @@ const domains = [
 
   <section id="domains" aria-labelledby="domains-h">
     <div class="wrap">
-      <div class="intro">
-        <div>
-          <p class="eyebrow">Domains</p>
-          <h2 id="domains-h">Business apps you can change</h2>
-        </div>
-        <p>Each application is a Domain. Pick one on GitHub and use it as it comes, or change it to fit the way you work.</p>
-      </div>
+      <p class="eyebrow">Domains</p>
+      <h2 id="domains-h">Business apps in Bilibi</h2>
       <div class="domains">
         {domains.map(({name, slug, text, icon}) => (
           <a class="domain" href={source + '-dom-' + slug}>
@@ -133,6 +128,7 @@ const domains = [
   <section id="start" aria-labelledby="start-h">
     <div class="wrap">
       <h2 id="start-h">Get started with Bilibi</h2>
+      <p class="start-intro">Today’s AI brings speed, breadth, depth and accuracy. AI bots can do tasks. To unleash the full potential of AI, we need to give it tools. Bilibi is that tool for your business.</p>
       <div class="split">
         <div>
           <h3>Bilibi SaaS</h3>
@@ -155,13 +151,12 @@ const domains = [
   <section class="wrap split" id="about" aria-labelledby="who-h">
     <div>
       <p class="eyebrow">The Belimbing Project</p>
-      <h2 id="who-h">A note from Kiat</h2>
+      <h2 id="who-h">My journey</h2>
     </div>
     <div>
-      <p>I studied computer engineering in the late ’80s. I started programming professionally in 2008, first with Magento and then OpenMage. In February 2025 I took time off to understand AI and see what I could build with coding agents.</p>
-      <p>I started the Belimbing Project because I wanted business software I could bend to fit the way a company works. I named it after Bukit Belimbing, a small industrial area in Malaysia that’s home to about a hundred small and medium businesses.</p>
-      <p>I see four ways AI can help us make decisions. We can get the data sooner, draw on more sources, dig into what the numbers mean and check the figures against the original records. That’s what I mean by speed, breadth, depth and accuracy.</p>
-      <p><a href={contact}>Ng Kiat Siong <Arrow /></a></p>
+      <p>I studied computer engineering in the late ’80s, but I didn’t start programming professionally until 2008, the year I got to know Magento. In 2022, I was invited to join the maintenance team of OpenMage, a fork of Magento. I was pretty active in OpenMage until February 2025, when I took time off to understand AI and see what I could build with coding agents.</p>
+      <p>Coding agents in 2025 had become so good that they started to take over writing code by hand, which is one of the key roles of a software engineer. As a programmer, I could build the things I wanted on my own. Even a large piece of software was possible. The Belimbing Project was born.</p>
+      <p>I wanted business software I could bend to fit the way a company works. I named it after Bukit Belimbing, a small industrial area in Malaysia that’s home to about a hundred small and medium businesses. I wanted to solve the last mile of digitizing for these companies. It’s an ambitious project, but the fire in me is burning. I have to give it a go.</p>
     </div>
   </section>
   <script is:inline src="/copy.js" defer></script>
