@@ -1,354 +1,168 @@
 ---
+import Arrow from '../components/Arrow.astro';
 import Base from '../layouts/Base.astro';
+import GitHubIcon from '../components/GitHubIcon.astro';
+import PlanTables from '../components/PlanTables.astro';
 
-const description =
-  'Connect your AI to Bilibi to get work done. Everything you can do on the apps, AI can as well. MIT licensed.';
+const description = 'Bilibi is the missing partner for AI to deliver its promise for business.';
+const contact = 'https://www.linkedin.com/in/ngkiatsiong/';
+const source = 'https://github.com/BelimbingProject/bilibi';
+const installer = 'https://github.com/BelimbingProject/bilibi-app-maker';
+const domains = [
+  {
+    name: 'Finance', slug: 'finance',
+    text: 'Keep invoices, bills, bank reconciliation, fixed assets, SST and Malaysian e-invoices on one ledger.',
+    icon: 'M4 3h16v18H4zM4 9h16M9 9v12M13 13h3m-3 4h3',
+  },
+  {
+    name: 'Factory', slug: 'factory',
+    text: 'Track inventory, define product formulas and routings, and manage production orders.',
+    icon: 'M2 21V10l7 4v-4l7 4 1-11h4l1 18zM6 17h1m4 0h1m4 0h1',
+  },
+  {
+    name: 'Commerce', slug: 'commerce',
+    text: 'Prepare quotations, take sales orders and issue delivery orders.',
+    icon: 'M4 11v10h16V11M2 9l2-6h16l2 6a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0ZM10 21v-6h4v6',
+  },
+  {
+    name: 'Supply Chain', slug: 'supply-chain',
+    text: 'Manage suppliers and follow each purchase from the initial request to the order and the receipt of goods.',
+    icon: 'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4.5l9 5v4',
+  },
+  {
+    name: 'People', slug: 'people',
+    text: 'Manage employment records, attendance, leave, claims, skills, training, performance and payroll.',
+    icon: 'M5 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0ZM2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m1 3q5 1 5 6',
+  },
+  {
+    name: 'People Connector', slug: 'people-connector',
+    text: 'Keep your People records in sync with an outside provider.',
+    icon: 'M9 10V7a5 5 0 0 1 10 0v3a5 5 0 0 1-5 5m1-1v3a5 5 0 0 1-10 0v-3a5 5 0 0 1 5-5',
+  },
+];
 ---
 
-<Base title="Bilibi - the business productivity tool" description={description}>
-  <!-- Hero -->
-  <div class="hero">
-    <div class="wrap"><div class="hero-inner">
-      <h1 class="hero-title" aria-label="AI plus Bilibi equals productivity plus joy">
-        <span class="hero-title-static">AI + Bilibi equals productivity + joy</span>
-        <span class="hero-stage" data-stage="b" aria-hidden="true" hidden>
-          <span class="hero-line" data-letters="AI + Bilibi"></span>
-          <span class="hero-op" data-letters="equals"></span>
-          <span class="hero-line" data-letters="productivity + joy"></span>
-        </span>
-        <span class="hero-stage" data-stage="d" aria-hidden="true" hidden>
-          <span class="hero-inline">
-            <span class="hero-part" data-letters="AI &amp; Bilibi"></span>
-            <span class="hero-op hero-op-inline" data-letters="is"></span>
-            <span class="hero-part" data-letters="productivity &amp; joy"></span>
-          </span>
-        </span>
-      </h1>
-      <p>Connect your AI to Bilibi to get work done.</p>
-      <p>
-        Bilibi allows you to turn domain knowledge into applications, but more importantly, everything you can do on the apps, AI can as well.
-      </p>
-      <ul>
-        <li>Bilibi covers security, auth, audit, UI, email, and the plumbing.</li>
-        <li>MIT licensed: you own what you build.</li>
-      </ul>
-      <p class="hero-note">
-      Bilibi SaaS is by invitation only. DM <a href="https://www.linkedin.com/in/ngkiatsiong/">me</a>. <br>
-      Or DIY, it's on <a href="https://github.com/BelimbingProject/bilibi/">GitHub</a>.
-      </p>
-    </div></div>
+<Base title="Bilibi — Open-source business applications" description={description}>
+  <div class="wrap hero">
+    <div>
+      <h1>AI + Bilibi <em>equals</em><br /> productivity + <em class="joy">joy</em></h1>
+      <p id="ai-wave">{description}</p>
+      <div class="actions">
+        <a class="btn primary" href={contact}>Request a SaaS invite <Arrow /></a>
+        <a class="btn" href={source + '/'}><GitHubIcon /> DIY on GitHub</a>
+      </div>
+    </div>
+    <img src="/belimbing.svg" alt="A little factory and delivery van on a slice of starfruit" width="620" height="520" />
   </div>
 
-  <script is:inline src="/hero.js" defer></script>
-
-  <section id="ai-wave" aria-labelledby="ai-wave-h">
+  <section id="domains" aria-labelledby="domains-h">
     <div class="wrap">
-      <div class="narrow">
-        <p class="eyebrow">Bilibi is the missing tool AI needs to deliver on its promise for business</p>
-        <h2 id="ai-wave-h">The AI Revolution</h2>
-        <p>
-          Each technological leap, starting from the first industrial revolution, to electricity, to computers and the internet, brought about a quantum leap in productivity.
-          Now with AI, we are about to see an unprecedented leap in productivity in areas that require intelligence. Frontier AI models today write code and prove Millennium Prize problems without breaking a sweat. Personally, my output as a programmer is many orders of what it was.
-          Why then we have not seen such gains in businesses yet. I think that's because AI has no effective tool for use in businesses.
-        </p>
-        <p>
-          With Biliti, AI can deliver speed, breadth, depth and accuracy for your everyday operation.
-        </p>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">Domains</p>
+          <h2 id="domains-h">Business apps you can change</h2>
+        </div>
+        <p>Each application is a Domain. Pick one on GitHub and use it as it comes, or change it to fit the way you work.</p>
       </div>
+      <div class="domains">
+        {domains.map(({name, slug, text, icon}) => (
+          <a class="domain" href={source + '-dom-' + slug}>
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={icon} />
+            </svg>
+            <h3>{name}</h3>
+            <Arrow />
+            <p>{text}</p>
+          </a>
+        ))}
+      </div>
+      <p class="build">Bilibi handles sign-in, permissions, audit history, the interface and email. <a href={source}>Build your own Domain <Arrow /></a></p>
     </div>
   </section>
 
-  <!-- AI & security -->
   <section id="control" aria-labelledby="control-h">
-    <div class="wrap">
-      <div class="narrow">
+    <div class="wrap split">
+      <div>
         <p class="eyebrow">AI &amp; security</p>
-        <h2 id="control-h">AI under your control</h2>
-        <p>
-          In Bilibi, an AI bot works for a person. It can only do what that person can do.
-          Here are the common worries, and what Bilibi does about each.
-        </p>
+        <h2 id="control-h">Who can do what?</h2>
+        <p>When you connect your AI to Bilibi, it works on your behalf. If you can’t delete an invoice, neither can your AI.</p>
       </div>
-      <div class="table-scroll">
-        <table class="fears">
-          <tbody>
-            <tr>
-              <th scope="row">Will the AI do things I didn't ask for?</th>
-              <td>The AI signs in as you and works with your permissions. If you can't delete an invoice, neither can the AI. For important actions, Bilibi asks you for a 2FA code before it goes ahead.</td>
-            </tr>
-            <tr>
-              <th scope="row">What if the AI makes a mistake?</th>
-              <td>Bilibi records every change: the value before, the value after, and who made it. If the AI made it, the record shows the AI and the person it worked for. No one can edit the record, so you can always check.</td>
-            </tr>
-            <tr>
-              <th scope="row">Will other companies see my data?</th>
-              <td>No. Each company's data is kept apart. You decide who sees what, and you can hide fields, such as salary, from people who don't need them.</td>
-            </tr>
-            <tr>
-              <th scope="row">Will I be stuck with Bilibi?</th>
-              <td>No. Bilibi is open source under the MIT licence. What you build is yours, in your own repository. If Bilibi stops tomorrow, you keep everything.</td>
-            </tr>
-            <tr>
-              <th scope="row">Do we have to change how we work?</th>
-              <td>No. You describe how your work is done, and the software is built to fit it.</td>
-            </tr>
-            <tr>
-              <th scope="row">We are not technical. How do we check the AI's work?</th>
-              <td>The same way you check a new staff member's work: use it and see if the result is right. You know your work best.</td>
-            </tr>
-          </tbody>
-        </table>
+      <div>
+        <details open>
+          <summary>What needs my approval?</summary>
+          <p>Your AI works within your permissions. Bilibi asks for a two-factor authentication code before certain sensitive actions can proceed.</p>
+        </details>
+        <details>
+          <summary>How do I check the AI’s work?</summary>
+          <p>Open the record and check the result. The audit history shows the values before and after a change, the bot that made it and the person it worked for. The history can’t be edited.</p>
+        </details>
+        <details>
+          <summary>Who can see my company’s data?</summary>
+          <p>Bilibi keeps each company’s data separate. You decide who has access, down to individual fields such as salary.</p>
+        </details>
+        <details>
+          <summary>Who owns what we build?</summary>
+          <p>You do. Bilibi is open source under the MIT licence. Keep your changes in your own repository, share them or keep them private.</p>
+        </details>
       </div>
     </div>
   </section>
 
   <section id="ai-plans" aria-labelledby="ai-plans-h">
     <div class="wrap">
-      <div class="narrow">
-        <p class="eyebrow" id="ai-plans-date">As of 8 Dec 2026</p>
-        <p class="small">Plans may change.</p>
-        <h2 id="ai-plans-h">Three ways to connect your AI bot</h2>
-        <p>
-          Connect your AI to Bilibi through a personal plan, a team plan, or the API.
-        </p>
-        <ul class="tight">
-          <li>Personal: one person, flat monthly fee.</li>
-          <li>Team: the company pays per seat.</li>
-          <li>API: your harness and keys, pay per million tokens, nothing when idle.</li>
-        </ul>
-        <p class="small">
-          Business and team plans usually keep your data out of training. Personal plans often let you opt out. API plans can offer zero data retention and regional processing — check each provider.
-        </p>
+      <div class="split">
+        <div>
+          <p class="eyebrow">AI plans</p>
+          <h2 id="ai-plans-h">Bring your own AI</h2>
+          <p>Use an external AI client that supports Bilibi’s MCP connection. Check the provider’s terms for training, retention and where it processes your data.</p>
+        </div>
+        <dl>
+          <div><dt>Personal</dt><dd>One person pays a monthly fee.</dd></div>
+          <div><dt>Team</dt><dd>Your company pays for each seat.</dd></div>
+          <div><dt>API</dt><dd>Run your own client with your own keys and pay for the tokens you use.</dd></div>
+        </dl>
       </div>
-      <div class="table-scroll mt24">
-        <table class="plans">
-          <thead>
-            <tr>
-              <th scope="col"></th>
-              <th scope="col">Personal plan</th>
-              <th scope="col">Team plan</th>
-              <th scope="col">API</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Plan</th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>One person</li>
-                  <li>That person pays a flat monthly fee</li>
-                  <li>Usage resets on a time window</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>Several people, one seat each</li>
-                  <li>The company pays per seat</li>
-                  <li>Each seat has its own limits</li>
-                </ul>
-              </td>
-              <td data-col="API">
-                <ul>
-                  <li>Your harness, keys, and models</li>
-                  <li>You pay per million tokens</li>
-                  <li>Nothing to pay when idle</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row">Cost</th>
-              <td data-col="Personal plan">
-                <ul>
-                  <li>$20–$30/mo</li>
-                  <li>Heavier plans $100–$200/mo</li>
-                </ul>
-              </td>
-              <td data-col="Team plan">
-                <ul>
-                  <li>Claude Team Standard $25/mo ($20 annual), Premium $125/mo ($100 annual)</li>
-                  <li>ChatGPT Business Standard $25/mo ($20 annual), Premium $125/mo ($100 annual)</li>
-                  <li>Grok Teams $30, $100, or $200 per seat</li>
-                </ul>
-              </td>
-              <td data-col="API">
-                <ul>
-                  <li>Per million tokens</li>
-                  <li>$0 when idle</li>
-                </ul>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="narrow mt24">
-        <h2 id="ai-bots-h">Bots offering from providers</h2>
-        <p>
-          Provider bot products you can point at Bilibi. Custom MCP in some bots is still unconfirmed.
-        </p>
-        <p class="small">
-          <code>/ai/chat</code> runs only while the bot is polling; always-on bot products are unconfirmed for that loop.
-        </p>
-      </div>
-      <div class="table-scroll mt24">
-        <table class="plans" aria-labelledby="ai-bots-h">
-          <thead>
-            <tr>
-              <th scope="col">Provider</th>
-              <th scope="col">Bot</th>
-              <th scope="col">Plans</th>
-              <th scope="col">Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">ChatGPT (OpenAI)</a></th>
-              <td data-col="Bot">ChatGPT dots</td>
-              <td data-col="Plans">
-                <ul>
-                  <li>Plus, Pro, Business, Enterprise</li>
-                </ul>
-              </td>
-              <td data-col="Notes">
-                <ul>
-                  <li>Codex in Plus and Pro supports remote MCP</li>
-                  <li>Custom GPTs can't hold an MCP connection</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://claude.com/pricing">Claude (Anthropic)</a></th>
-              <td data-col="Bot">Claude Duet</td>
-              <td data-col="Plans">
-                <ul>
-                  <li>Pro, Max, Ultra</li>
-                </ul>
-              </td>
-              <td data-col="Notes">
-                <ul>
-                  <li>Waitlist</li>
-                  <li>US, India, Indonesia, Brazil, Japan</li>
-                  <li>Custom MCP in Duet unconfirmed</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://grok.com/pricing">Grok (xAI)</a></th>
-              <td data-col="Bot">Grok Bot</td>
-              <td data-col="Plans">
-                <ul>
-                  <li>Premium, Super, Ultra</li>
-                  <li>Not Free or Plus</li>
-                </ul>
-              </td>
-              <td data-col="Notes">
-                <ul>
-                  <li>Grok CLI is included in paid tiers</li>
-                  <li>Grok CLI supports remote HTTP MCP</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://gemini.google/us/subscriptions/">Gemini (Google)</a></th>
-              <td data-col="Bot">Tasks in Gemini</td>
-              <td data-col="Plans">
-                <ul>
-                  <li>Free</li>
-                  <li>Personal accounts</li>
-                </ul>
-              </td>
-              <td data-col="Notes">
-                <ul>
-                  <li>Not in the EEA, UK, Switzerland, or Nigeria</li>
-                  <li>Custom MCP in Tasks unconfirmed</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <th scope="row"><a href="https://www.meta.com/help/subscriptions/1021145227643680/">Muse (Meta)</a></th>
-              <td data-col="Bot">Muse</td>
-              <td data-col="Plans">
-                <ul>
-                  <li>Free, Power, Maximum</li>
-                </ul>
-              </td>
-              <td data-col="Notes">
-                <ul>
-                  <li>Not yet available in some regions (for example Malaysia)</li>
-                  <li>Limited testing</li>
-                </ul>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <details class="comparison">
+        <summary>Compare AI providers and prices</summary>
+        <p>These are AI provider plans, separate from Bilibi SaaS. Prices and availability reflect 8 December 2026 and may change.</p>
+        <PlanTables />
+      </details>
     </div>
   </section>
 
-  <!-- Get started -->
   <section id="start" aria-labelledby="start-h">
     <div class="wrap">
-      <p class="eyebrow">Get started</p>
-      <h2 id="start-h">Two ways to start</h2>
-      <div class="grid2 mt24">
-        <div class="card">
+      <h2 id="start-h">Get started with Bilibi</h2>
+      <div class="split">
+        <div>
           <h3>Bilibi SaaS</h3>
-          <p class="muted">By invitation only. Send me a message on LinkedIn.</p>
-          <p><a class="btn primary" href="https://www.linkedin.com/in/ngkiatsiong/">Message Kiat on LinkedIn</a></p>
+          <p>Available by invitation only. Send Kiat a message on LinkedIn to request access.</p>
+          <a class="btn primary" href={contact}>Message Kiat on LinkedIn <Arrow /></a>
         </div>
-        <div class="card">
-          <h3>DIY</h3>
-          <p class="muted">Prompt example for your AI coding agent, such as Claude Code or Codex.</p>
+        <div>
+          <h3>Do it yourself</h3>
+          <p>Get the <a href={source}>source on GitHub</a> or follow the <a href={installer}>Bilibi App Maker instructions</a>. You can also give this prompt to a coding agent such as Claude Code or Codex.</p>
           <div class="cmd-box">
-            <code class="cmd">Follow the Start here steps in https://github.com/BelimbingProject/bilibi-app-maker to install Bilibi on this computer. Add these Domains: Finance, Factory, Commerce, Supply Chain, People and People Connector.</code>
-            <button class="copy" type="button" aria-label="Copy prompt">
-              <svg class="i-copy" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
-              <svg class="i-done" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-            </button>
-            <span class="copy-status" aria-live="polite"></span>
+            <code>Follow the Start here steps in {installer} to install Bilibi on this computer. Add these Domains: Finance, Factory, Commerce, Supply Chain, People and People Connector.</code>
+            <button class="copy" type="button" hidden>Copy prompt</button>
+            <span class="copy-status" role="status"></span>
           </div>
-          <p class="mt14"><a href="https://github.com/BelimbingProject/bilibi-app-maker">bilibi-app-maker on GitHub →</a></p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="domains" aria-labelledby="domains-h">
-    <div class="wrap">
-      <div class="narrow">
-        <p class="eyebrow">Domains</p>
-        <h2 id="domains-h">Ready-made business areas</h2>
-        <p>
-          I have built a few applications, called Domains, on Bilibi. You can install them and use them as they are.
-          You can build on top of them, or change them to fit your business.
-        </p>
-        <p>
-          You can also build new Domains. Open source them to share with other businesses, or keep them private. Either way, it is yours.
-        </p>
-      </div>
-      <div class="domains">
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-finance"><h3>Finance</h3><p class="muted">Bookkeeping on one ledger: invoices, bills, bank reconciliation, fixed assets, SST and Malaysian e-invoices.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-factory"><h3>Factory</h3><p class="muted">Inventory, products with formulas and routings, and production orders.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-commerce"><h3>Commerce</h3><p class="muted">Quotations, sales orders and delivery orders.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-supply-chain"><h3>Supply Chain</h3><p class="muted">Suppliers, purchase requests, purchase orders and goods received.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-people"><h3>People</h3><p class="muted">Employment records, attendance, leave, claims, skills, training, performance and payroll.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi-dom-people-connector"><h3>People Connector</h3><p class="muted">Connects your People records to an outside provider and keeps them in step.</p><span class="go">View on GitHub →</span></a>
-        <a class="card domain" href="https://github.com/BelimbingProject/bilibi"><h3>Your Domain</h3><p class="muted">The work only your business does. Build it, then share it or keep it private.</p><span class="go">Start from the platform →</span></a>
-      </div>
+  <section class="wrap split" id="about" aria-labelledby="who-h">
+    <div>
+      <p class="eyebrow">The Belimbing Project</p>
+      <h2 id="who-h">A note from Kiat</h2>
     </div>
-  </section>
-
-  <section aria-labelledby="who-h">
-    <div class="wrap"><div class="narrow">
-      <p class="eyebrow" id="who-h">Who am I</p>
-      <p>
-        I am Kiat. I love programming. I studied computer engineering in the late 80s, but I didn't get into programming as a career until 2008.
-        In that year, I came to know Magento and started serious programming. I worked on Magento, and later OpenMage until February 2025.
-        By then, AI coding agents had become too good to ignore. I needed to take time off to understand AI in general. I started the Belimbing Project to apply what I learned over the years working
-        as a programmer, to build a business application platform that's bendable like Magento/OpenMage.
-        The name comes from Bukit Belimbing, a small industrial area in Malaysia with about a hundred small and medium businesses.
-      </p>
-    </div></div>
+    <div>
+      <p>I studied computer engineering in the late ’80s. I started programming professionally in 2008, first with Magento and then OpenMage. In February 2025 I took time off to understand AI and see what I could build with coding agents.</p>
+      <p>I started the Belimbing Project because I wanted business software I could bend to fit the way a company works. I named it after Bukit Belimbing, a small industrial area in Malaysia that’s home to about a hundred small and medium businesses.</p>
+      <p>I see four ways AI can help us make decisions. We can get the data sooner, draw on more sources, dig into what the numbers mean and check the figures against the original records. That’s what I mean by speed, breadth, depth and accuracy.</p>
+      <p><a href={contact}>Ng Kiat Siong <Arrow /></a></p>
+    </div>
   </section>
   <script is:inline src="/copy.js" defer></script>
 </Base>
