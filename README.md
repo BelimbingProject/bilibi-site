@@ -22,8 +22,9 @@ The existing Cloudflare Tunnel (`bilibi-try`) routes `bilibi.app` and
 both names point at the tunnel. The trial at try.bilibi.app is a separate
 ingress rule to the trial VM and is untouched by this site.
 
-Fonts are Instrument Sans (SIL OFL 1.1, licence in `public/fonts/OFL.txt`),
-vendored from the Bilibi repository. The starfruit mark is Bilibi's own
+Instrument Sans comes from the Bilibi repository. Newsreader comes from
+`@fontsource-variable/newsreader`. Both are self-hosted under SIL OFL 1.1
+(see `public/fonts/OFL.txt` and `public/fonts/Newsreader-OFL.txt`). The starfruit mark is Bilibi's own
 favicon from the same source.
 
 ## Rerunning failed PR jobs

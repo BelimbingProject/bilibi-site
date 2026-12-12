@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 200" preserveAspectRatio="none">
+  <defs>
+    <path id="palm" d="M-3 1Q4-39-5-82L-19-62l1-9-6 14q-2-19 12-26l-25 9 4-6-13 8q6-21 36-16l-14-9 7 1-14-10q21-2 27 17 6-26 29-24l-14 9 6-1-16 15q25-15 39 2l-15-2 6 4-30 1q21 1 23 24l-10-11 1 6L-2-81Q6-54 4 1Z"/>
+    <path id="grove" d="M0 4q-5-18 12-18 2-17 20-8 7-20 21-7 24-8 25 18 14-4 13 15Z"/>
+  </defs>
+  <path fill="#c2deb6" d="M0 38Q84 84 142 71C257 40 353 172 531 125Q717 64 821 111T1122 95Q1272 47 1388 83T1600 32V200H0Z"/>
+  <path fill="#87bf91" d="M0 98Q156 49 374 125T686 140C904 36 1139 173 1303 115S1515 50 1600 68V200H0Z"/>
+  <path fill="#458b69" d="M0 74C330 69 398 200 742 143S1134 194 1359 118Q1544 68 1600 107V200H0Z"/>
+  <g fill="#103f34">
+    <path d="M0 93C236 91 390 205 729 166S1138 201 1373 143Q1525 94 1600 103V200H0Z"/>
+    <use href="#palm" transform="translate(48 113) scale(.9)"/>
+    <use href="#palm" transform="translate(92 106) scale(-.54 .54)"/>
+    <use href="#grove" x="-16" y="101"/>
+    <use href="#grove" transform="translate(58 107) scale(.8)"/>
+    <use href="#grove" transform="translate(143 119) scale(.6)"/>
+    <use href="#grove" transform="translate(622 174) scale(.44)"/>
+    <use href="#grove" transform="translate(686 172) scale(.68)"/>
+    <use href="#palm" transform="translate(726 169) scale(-.48 .48)"/>
+    <use href="#grove" transform="translate(730 171) scale(.4)"/>
+    <use href="#grove" x="1520" y="113"/>
+    <use href="#grove" transform="translate(1450 126) scale(.83)"/>
+    <use href="#palm" transform="translate(1539 117) scale(-.98 .98)"/>
+    <use href="#palm" transform="translate(1481 129) scale(.71)"/>
+  </g>
+</svg>
