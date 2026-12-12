@@ -199,10 +199,11 @@ dt { font-weight: 600; }
 #start h3 { font-size: 1.85rem; }
 #start .split p { margin-bottom: 1.35rem; }
 #start .btn:hover { background: #351c30; color: white; }
-#about { max-width: 44rem; }
-#about h2 { margin-bottom: 2rem; }
-#about p:not(.eyebrow) { font-size: clamp(1.125rem, 1.4vw, 1.25rem); line-height: 1.65; }
-#about em { display: block; margin-top: 1em; font: italic 470 1.65em/1.2 var(--book); color: var(--ink); }
+#about { grid-template-columns: 40% 52%; align-items: start; }
+#about h2 {
+  font: 600 clamp(2.5rem, 4vw, 3.5rem)/1.06 'Instrument Sans', system-ui, sans-serif;
+  letter-spacing: -.045em;
+}
 .cmd-box {
   background: var(--ink);
   color: var(--paper);
@@ -246,8 +247,7 @@ footer span { margin-right: auto; }
   h1 { font-size: clamp(2rem, 11.8vw, 5.4rem); }
   .hero p { margin: 1.25em auto; }
   .actions { justify-content: center; }
-  .split, #start .split { grid-template-columns: 1fr; gap: 2rem; }
-  #about > div:first-child { text-align: center; }
+  .split, #start .split, #about { grid-template-columns: 1fr; gap: 2rem; }
   #start .start-intro { margin-bottom: 2rem; }
   .comparison { padding-inline: 1rem; }
   .domains { margin-top: 2rem; }
