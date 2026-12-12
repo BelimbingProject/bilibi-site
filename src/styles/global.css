@@ -45,7 +45,9 @@ h1 {
   font-weight: 620;
   letter-spacing: -.048em;
 }
-h1 span { display: inline-block; font: italic 440 .6em/1 var(--book); letter-spacing: -.02em; color: #477437; vertical-align: .16em; }
+h1 > span:not(.amp) { display: inline-block; font: italic 440 .6em/1 var(--book); letter-spacing: -.02em; color: #477437; vertical-align: .16em; }
+h1 .amp { font: 500 .86em/1 var(--book); vertical-align: .025em; letter-spacing: 0; }
+h1 em .amp { font: 480 .73em/1 'Instrument Sans', system-ui, sans-serif; vertical-align: .085em; }
 h1 em { font: italic 460 .94em/1 var(--book); letter-spacing: -.04em; }
 h2 { font: 480 clamp(2.5rem, 4.5vw, 4.2rem)/1 var(--book); letter-spacing: -.042em; }
 h3 { font-size: 1.5rem; letter-spacing: -.03em; font-weight: 600; }
