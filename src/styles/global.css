@@ -200,12 +200,11 @@ dt { font-weight: 600; }
 #start .split p { margin-bottom: 1.35rem; }
 #start .btn:hover { background: #351c30; color: white; }
 #about { grid-template-columns: 40% 52%; align-items: start; }
-#about strong {
-  display: block;
-  max-width: 34ch;
-  text-wrap: balance;
-  font-weight: 650;
+.pull-quote {
+  margin-top: 1.5rem;
   color: var(--ink);
+  font: italic 400 clamp(1.625rem, 2.6vw, 2rem)/1.2 var(--book);
+  text-wrap: pretty;
 }
 .cmd-box {
   background: var(--ink);
