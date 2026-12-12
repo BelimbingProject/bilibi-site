@@ -1,5 +1,4 @@
 ---
-import Arrow from '../components/Arrow.astro';
 import Base from '../layouts/Base.astro';
 import GitHubIcon from '../components/GitHubIcon.astro';
 import PlanTables from '../components/PlanTables.astro';
@@ -43,16 +42,18 @@ const domains = [
 ---
 
 <Base title="Bilibi — Open-source business applications" description={description}>
-  <div class="wrap hero">
-    <div>
-      <h1>AI + Bilibi <em>equals</em><br /> productivity + <em class="joy">joy</em></h1>
-      <p id="ai-wave">{description}</p>
-      <div class="actions">
-        <a class="btn primary" href={contact}>Request a SaaS invite <Arrow /></a>
-        <a class="btn" href={source + '/'}><GitHubIcon /> DIY on GitHub</a>
+  <div class="sky">
+    <div class="wrap hero">
+      <div>
+        <h1>AI + Bilibi equals<br /> <em>productivity + joy</em></h1>
+        <p id="ai-wave">{description}</p>
+        <div class="actions">
+          <a class="btn primary" href={contact}>Request a SaaS invite</a>
+          <a class="btn" href={source + '/'}><GitHubIcon /> DIY on GitHub</a>
+        </div>
       </div>
+      <img src="/belimbing.svg" alt="A little factory and delivery van on a slice of starfruit" width="620" height="520" />
     </div>
-    <img src="/belimbing.svg" alt="A little factory and delivery van on a slice of starfruit" width="620" height="520" />
   </div>
 
   <section id="domains" aria-labelledby="domains-h">
@@ -66,12 +67,11 @@ const domains = [
               <path d={icon} />
             </svg>
             <h3>{name}</h3>
-            <Arrow />
             <p>{text}</p>
           </a>
         ))}
       </div>
-      <p class="build">Bilibi handles sign-in, permissions, audit history, the interface and email. <a href={source}>Build your own Domain <Arrow /></a></p>
+      <p class="build">Bilibi handles sign-in, permissions, audit history, the interface and email. <a href={source}>Build your own Domain</a></p>
     </div>
   </section>
 
@@ -133,7 +133,7 @@ const domains = [
         <div>
           <h3>Bilibi SaaS</h3>
           <p>Available by invitation only. Send Kiat a message on LinkedIn to request access.</p>
-          <a class="btn primary" href={contact}>Message Kiat on LinkedIn <Arrow /></a>
+          <a class="btn primary" href={contact}>Message Kiat on LinkedIn</a>
         </div>
         <div>
           <h3>Do it yourself</h3>
@@ -148,15 +148,16 @@ const domains = [
     </div>
   </section>
 
-  <section class="wrap split" id="about" aria-labelledby="who-h">
+  <section class="wrap" id="about" aria-labelledby="who-h">
     <div>
       <p class="eyebrow">The Belimbing Project</p>
       <h2 id="who-h">My journey</h2>
+      <img src="/shopfronts.svg" alt="" width="376" height="165" loading="lazy" />
     </div>
     <div>
       <p>I studied computer engineering in the late ’80s, but I didn’t start programming professionally until 2008, the year I got to know Magento. In 2022, I was invited to join the maintenance team of OpenMage, a fork of Magento. I was pretty active in OpenMage until February 2025, when I took time off to understand AI and see what I could build with coding agents.</p>
       <p>Coding agents in 2025 had become so good that they started to take over writing code by hand, which is one of the key roles of a software engineer. As a programmer, I could build the things I wanted on my own. Even a large piece of software was possible. The Belimbing Project was born.</p>
-      <p>I wanted business software I could bend to fit the way a company works. I named it after Bukit Belimbing, a small industrial area in Malaysia that’s home to about a hundred small and medium businesses. I wanted to solve the last mile of digitizing for these companies. It’s an ambitious project, but the fire in me is burning. I have to give it a go.</p>
+      <p>I wanted business software I could bend to fit the way a company works. I named it after Bukit Belimbing, a small industrial area in Malaysia that’s home to about a hundred small and medium businesses. I wanted to solve the last mile of digitizing for these companies. <em>It’s an ambitious project, but the fire in me is burning. I have to give it a go.</em></p>
     </div>
   </section>
   <script is:inline src="/copy.js" defer></script>
