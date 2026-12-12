@@ -75,30 +75,37 @@ const domains = [
   </section>
 
   <section id="control" aria-labelledby="control-h">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">AI &amp; security</p>
-        <h2 id="control-h">Who can do what?</h2>
-        <p>When you connect your AI to Bilibi, it works on your behalf. If you can’t delete an invoice, neither can your AI.</p>
-      </div>
-      <div>
-        <details open>
-          <summary>What needs my approval?</summary>
-          <p>Your AI works within your permissions. Bilibi asks for a two-factor authentication code before certain sensitive actions can proceed.</p>
-        </details>
-        <details>
-          <summary>How do I check the AI’s work?</summary>
-          <p>Open the record and check the result. The audit history shows the values before and after a change, the bot that made it and the person it worked for. The history can’t be edited.</p>
-        </details>
-        <details>
-          <summary>Who can see my company’s data?</summary>
-          <p>Bilibi keeps each company’s data separate. You decide who has access, down to individual fields such as salary.</p>
-        </details>
-        <details>
-          <summary>Who owns what we build?</summary>
-          <p>You do. Bilibi is open source under the MIT licence. Keep your changes in your own repository, share them or keep them private.</p>
-        </details>
-      </div>
+    <div class="wrap">
+      <p class="eyebrow">AI &amp; security</p>
+      <h2 id="control-h">AI under your control</h2>
+      <table aria-labelledby="control-h">
+        <tbody>
+          <tr>
+            <th scope="row">Will the AI do things I didn't ask for?</th>
+            <td>The AI works on your behalf, within your permissions. If you can't delete an invoice, neither can the AI. For important actions, Bilibi can ask you for a 2FA code before it goes ahead.</td>
+          </tr>
+          <tr>
+            <th scope="row">What if the AI makes a mistake?</th>
+            <td>Bilibi records changes to business records, including the value before, the value after, and who made the change. Sensitive values may be hidden. If the AI made the change, the record shows the AI connection and the person it worked for. Users can't edit the audit record, so you can check.</td>
+          </tr>
+          <tr>
+            <th scope="row">Will other companies see my data?</th>
+            <td>Not by default. Each tenant's data is kept apart. If several companies share a tenant, access depends on permissions. You decide who sees what, and you can hide fields, such as salary, from people who don't need them.</td>
+          </tr>
+          <tr>
+            <th scope="row">Will I be stuck with Bilibi?</th>
+            <td>No. Bilibi is open source under the MIT licence. What you build is yours, in your own repository. If Bilibi stops tomorrow, you keep everything.</td>
+          </tr>
+          <tr>
+            <th scope="row">Do we have to change how we work?</th>
+            <td>No. You describe how your work is done, and the software is built to fit it.</td>
+          </tr>
+          <tr>
+            <th scope="row">We are not technical. How do we check the AI's work?</th>
+            <td>The same way you check a new staff member's work: use it and see if the result is right. You know your work best.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
