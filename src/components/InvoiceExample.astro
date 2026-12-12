@@ -1,0 +1,153 @@
+---
+const invoices = [
+  { name: 'Kedai Merah', day: 8, amount: 1850, group: 'overdue' },
+  { name: 'Taman Print', day: 10, amount: 1400, group: 'overdue' },
+  { name: 'Lim Textiles', day: 12, amount: 960, group: 'today' },
+  { name: 'Petal Studio', day: 17, amount: 2150, group: 'later' },
+];
+const money = (value: number) => 'RM ' + value.toLocaleString('en-MY');
+const questions = [
+  { group: 'overdue', question: 'What’s overdue?' },
+  { group: 'today', question: 'What’s due today?' },
+  { group: 'later', question: 'What’s due later?' },
+].map(({ group, question }) => {
+  const matching = invoices.filter(invoice => invoice.group === group);
+  const total = matching.reduce((sum, invoice) => sum + invoice.amount, 0);
+  return { group, question, answer: money(total), count: matching.length };
+});
+const first = questions[0];
+---
+
+<figure class="folder">
+  <figcaption>Finance example</figcaption>
+  <div class="sheet">
+    <div class="query">
+      <span>{first.question}</span>
+      <select hidden aria-label="Ask about these sample invoices">
+        {questions.map(({group, question, answer, count}) => (
+          <option value={group} data-answer={answer} data-count={count}>{question}</option>
+        ))}
+      </select>
+    </div>
+    <table>
+      <caption>Open invoices <small>As of 12 May</small></caption>
+      <thead>
+        <tr><th scope="col">Customer</th><th scope="col">Due</th><th scope="col">Balance</th></tr>
+      </thead>
+      <tbody>
+        {invoices.map(({name, day, amount, group}) => (
+          <tr data-group={group} class:list={{ match: group === first.group }}>
+            <th scope="row">{name}</th><td>{day} May</td><td>{money(amount)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <output aria-live="polite" aria-atomic="true">
+      <span>{first.count} invoices</span>
+      <strong>{first.answer}</strong>
+    </output>
+  </div>
+</figure>
+
+<script is:inline src="/invoices.js" defer></script>
+
+<style>
+  .folder {
+    position: relative;
+    margin: 0 0 0 6%;
+    padding: 1rem 1rem 1.3rem;
+    background: #fac654;
+    border-radius: 0 1rem 1rem 1rem;
+    box-shadow: 0 3px #c9963d, 0 1.5rem 2rem -1rem #59411730;
+    transform: rotate(-3deg);
+    color: var(--ink);
+  }
+  figcaption {
+    position: absolute;
+    bottom: calc(100% - 1px);
+    left: 0;
+    background: inherit;
+    padding: .6rem 1.6rem .25rem;
+    border-radius: 1rem 1.8rem 0 0;
+    font-weight: 600;
+    font-size: .93rem;
+  }
+  .sheet {
+    position: relative;
+    padding: 3.8rem 6% 1.8rem;
+    border-radius: .45rem;
+    background: #fffefa;
+    transform: rotate(3deg);
+    box-shadow: 1px 3px 0 #ebeadf, 2px 6px 0 white, 0 6px 17px #69572024;
+  }
+  .query {
+    position: absolute;
+    top: -2.15rem;
+    right: -.5rem;
+    border-radius: 1.35rem 1.35rem .2rem 1.35rem;
+    background: var(--ink);
+    color: white;
+    font: 550 clamp(1rem, 1.5vw, 1.3rem)/1.3 'Instrument Sans', sans-serif;
+  }
+  .query span, select { padding: 1rem 1.5rem; }
+  .query span:not([hidden]) { display: block; }
+  select {
+    cursor: pointer;
+    appearance: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='white' stroke-width='2' d='M4 7l6 6 6-6'/%3E%3C/svg%3E") right 1.05rem center / 1.1rem no-repeat;
+    padding-right: 3rem;
+    border-radius: inherit;
+  }
+  select:hover { background-color: #265a46; }
+  option { color: var(--ink); background: white; }
+  table { width: 100%; border-collapse: collapse; font-size: clamp(.92rem, 1.25vw, 1.1rem); }
+  caption { text-align: left; font-size: 1.45rem; font-weight: 650; letter-spacing: -.035em; }
+  small { float: right; margin-top: .5rem; font-size: .9rem; font-weight: 500; letter-spacing: normal; }
+  th, td { text-align: left; padding: .66em .45em; font-weight: 500; }
+  thead th { font-size: .85em; font-weight: 600; color: #52645c; }
+  td:last-child, th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr { border-top: 1px solid #e2e6db; }
+  .match { background: #fff0a8; }
+  .match th { font-weight: 700; }
+  output {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    font-weight: 600;
+  }
+  strong { font: italic 530 clamp(1.8rem, 3.2vw, 2.8rem)/1 var(--book); letter-spacing: -.035em; }
+  strong::after {
+    content: '';
+    display: block;
+    height: .1em;
+    background: #7baa50;
+    transform: rotate(-2deg);
+    border-radius: 90% 25% 60% 40%;
+  }
+  @media (max-width: 68rem) {
+    .sheet { padding-inline: 4%; }
+    .folder { margin-left: 0; }
+    .query { right: -1rem; }
+    figcaption { padding-inline: .9rem; }
+  }
+  @media (max-width: 53rem) {
+    .folder { width: min(100%, 30rem); margin: 6rem auto 0; }
+  }
+  @media (max-width: 30rem) {
+    .folder { padding: .65rem .65rem 1rem; }
+    .sheet { padding-block: 3.2rem 1.1rem; }
+    .query { right: -.4rem; top: -.4rem; }
+    .query span, select { padding: .7rem 2.4rem .7rem 1rem; }
+    figcaption { font-size: .82rem; }
+    th, td { padding-inline: .22em; }
+    table { font-size: clamp(.78rem, 3.7vw, .98rem); }
+    caption { font-size: 1.1rem; }
+    small { font-size: .8rem; margin-top: .22rem; }
+    output { font-size: .95rem; padding-top: 1rem; }
+    strong { font-size: 1.65rem; }
+  }
+</style>

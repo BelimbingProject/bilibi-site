@@ -40,7 +40,7 @@ const canonical = new URL(Astro.url.pathname, 'https://bilibi.app').href;
       description,
     })} />
   </head>
-  <body class:list={{ home: Astro.url.pathname === '/' }}>
+  <body>
     <a href="#main" class="skip">Skip to content</a>
     <header class="wrap masthead">
       <a class="wordmark" href="/" aria-label="Bilibi home">

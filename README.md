@@ -2,7 +2,8 @@
 
 The website for [bilibi.app](https://bilibi.app): what Bilibi is, who builds it,
 the Domains available today, and how to start. Astro builds it to static HTML.
-Client JavaScript lives under `public/` (`copy.js` for the DIY copy button)
+Client JavaScript lives under `public/` (`copy.js` for the DIY copy button
+and `invoices.js` for the local invoice example)
 so Caddy's CSP `script-src 'self'` allows it.
 
 ## Build

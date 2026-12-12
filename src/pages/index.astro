@@ -1,9 +1,10 @@
 ---
+import InvoiceExample from '../components/InvoiceExample.astro';
 import Base from '../layouts/Base.astro';
 import GitHubIcon from '../components/GitHubIcon.astro';
 import PlanTables from '../components/PlanTables.astro';
 
-const description = 'Bilibi is the missing tool AI needs to do real business work.';
+const description = 'Bilibi is the missing tool AI needs to deliver on its promise for business';
 const contact = 'https://www.linkedin.com/in/ngkiatsiong/';
 const source = 'https://github.com/BelimbingProject/bilibi';
 const installer = 'https://github.com/BelimbingProject/bilibi-app-maker';
@@ -34,26 +35,24 @@ const domains = [
     icon: 'M5 8a4 4 0 1 0 8 0 4 4 0 1 0-8 0ZM2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8m1 3q5 1 5 6',
   },
   {
-    name: 'People Connector', slug: 'people-connector',
-    text: 'Keep your People records in sync with an outside provider.',
-    icon: 'M9 10V7a5 5 0 0 1 10 0v3a5 5 0 0 1-5 5m1-1v3a5 5 0 0 1-10 0v-3a5 5 0 0 1 5-5',
+    name: 'Build Your Own', slug: '',
+    text: 'Build a Domain that fits the way your business works.',
+    icon: 'M12 4v16M4 12h16',
   },
 ];
 ---
 
 <Base title="Bilibi — Open-source business applications" description={description}>
-  <div class="sky">
-    <div class="wrap hero">
-      <div>
-        <h1>AI + Bilibi equals<br /> <em>productivity + joy</em></h1>
-        <p id="ai-wave">{description}</p>
-        <div class="actions">
-          <a class="btn primary" href={contact}>Request a SaaS invite</a>
-          <a class="btn" href={source + '/'}><GitHubIcon /> DIY on GitHub</a>
-        </div>
+  <div class="wrap hero">
+    <div>
+      <h1>AI &amp; Bilibi<br /> <span>is</span><br /> <em>productivity &amp; joy</em></h1>
+      <p id="ai-wave"><strong>{description}</strong></p>
+      <div class="actions">
+        <a class="btn primary" href={contact}>Request a SaaS invite</a>
+        <a class="btn" href={source + '/'}><GitHubIcon /> DIY on GitHub</a>
       </div>
-      <img src="/belimbing.svg" alt="A little factory and delivery van on a slice of starfruit" width="620" height="520" />
     </div>
+    <InvoiceExample />
   </div>
 
   <section id="domains" aria-labelledby="domains-h">
@@ -62,7 +61,7 @@ const domains = [
       <h2 id="domains-h">Business apps in Bilibi</h2>
       <div class="domains">
         {domains.map(({name, slug, text, icon}) => (
-          <a class="domain" href={source + '-dom-' + slug}>
+          <a class="domain" href={slug ? source + '-dom-' + slug : source}>
             <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
               <path d={icon} />
             </svg>
@@ -71,7 +70,7 @@ const domains = [
           </a>
         ))}
       </div>
-      <p class="build">Bilibi handles sign-in, permissions, audit history, the interface and email. <a href={source}>Build your own Domain</a></p>
+      <p class="build">Belimbing is an MIT-licensed platform for building business applications. It provides the shared foundation, so builders can focus on the business-specific requirements instead of rebuilding its foundation.</p>
     </div>
   </section>
 
@@ -109,7 +108,7 @@ const domains = [
         <div>
           <p class="eyebrow">AI plans</p>
           <h2 id="ai-plans-h">Bring your own AI</h2>
-          <p>Use an external AI client that supports Bilibi’s MCP connection. Check the provider’s terms for training, retention and where it processes your data.</p>
+          <p>Bilibi supports MCP so your AI can work directly in Bilibi, using the data and actions you give it access to.</p>
         </div>
         <dl>
           <div><dt>Personal</dt><dd>One person pays a monthly fee.</dd></div>
@@ -139,7 +138,7 @@ const domains = [
           <h3>Do it yourself</h3>
           <p>Get the <a href={source}>source on GitHub</a> or follow the <a href={installer}>Bilibi App Maker instructions</a>. You can also give this prompt to a coding agent such as Claude Code or Codex.</p>
           <div class="cmd-box">
-            <code>Follow the Start here steps in {installer} to install Bilibi on this computer. Add these Domains: Finance, Factory, Commerce, Supply Chain, People and People Connector.</code>
+            <code>Follow the Start here steps in {installer} to install Bilibi on this computer. Add these Domains: Finance, Factory, Commerce, Supply Chain and People.</code>
             <button class="copy" type="button" hidden>Copy prompt</button>
             <span class="copy-status" role="status"></span>
           </div>
@@ -152,7 +151,6 @@ const domains = [
     <div>
       <p class="eyebrow">The Belimbing Project</p>
       <h2 id="who-h">My journey</h2>
-      <img src="/shopfronts.svg" alt="" width="376" height="165" loading="lazy" />
     </div>
     <div>
       <p>I studied computer engineering in the late ’80s, but I didn’t start programming professionally until 2008, the year I got to know Magento. In 2022, I was invited to join the maintenance team of OpenMage, a fork of Magento. I was pretty active in OpenMage until February 2025, when I took time off to understand AI and see what I could build with coding agents.</p>
