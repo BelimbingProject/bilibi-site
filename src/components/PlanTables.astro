@@ -1,0 +1,150 @@
+<table class="plans" aria-label="AI plan comparison">
+  <thead>
+    <tr>
+      <th scope="col">Comparison</th>
+      <th scope="col">Personal plan</th>
+      <th scope="col">Team plan</th>
+      <th scope="col">API</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Plan</th>
+      <td data-col="Personal plan">
+        <ul>
+          <li>One person</li>
+          <li>That person pays a flat monthly fee</li>
+          <li>Usage resets on a time window</li>
+        </ul>
+      </td>
+      <td data-col="Team plan">
+        <ul>
+          <li>Several people, one seat each</li>
+          <li>The company pays per seat</li>
+          <li>Each seat has its own limits</li>
+        </ul>
+      </td>
+      <td data-col="API">
+        <ul>
+          <li>Your harness, keys, and models</li>
+          <li>You pay per million tokens</li>
+          <li>Nothing to pay when idle</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Cost</th>
+      <td data-col="Personal plan">
+        <ul>
+          <li>$20–$30/mo</li>
+          <li>Heavier plans $100–$200/mo</li>
+        </ul>
+      </td>
+      <td data-col="Team plan">
+        <ul>
+          <li>Claude Team Standard $25/mo ($20 annual), Premium $125/mo ($100 annual)</li>
+          <li>ChatGPT Business Standard $25/mo ($20 annual), Premium $125/mo ($100 annual)</li>
+          <li>Grok Teams $30, $100, or $200 per seat</li>
+        </ul>
+      </td>
+      <td data-col="API">
+        <ul>
+          <li>Per million tokens</li>
+          <li>$0 when idle</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<h3 id="ai-bots-h">Provider support</h3>
+<p>Check whether your bot supports a custom MCP connection. The <code>/ai/chat</code> loop only runs while the bot polls. Always-on support for this loop is unconfirmed.</p>
+<table class="plans" aria-labelledby="ai-bots-h">
+  <thead>
+    <tr>
+      <th scope="col">Provider</th>
+      <th scope="col">Bot</th>
+      <th scope="col">Plans</th>
+      <th scope="col">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row"><a href="https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus">ChatGPT (OpenAI)</a></th>
+      <td data-col="Bot">ChatGPT dots</td>
+      <td data-col="Plans">
+        <ul>
+          <li>Plus, Pro, Business, Enterprise</li>
+        </ul>
+      </td>
+      <td data-col="Notes">
+        <ul>
+          <li>Codex in Plus and Pro supports remote MCP</li>
+          <li>Custom GPTs can't hold an MCP connection</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="https://claude.com/pricing">Claude (Anthropic)</a></th>
+      <td data-col="Bot">Claude Duet</td>
+      <td data-col="Plans">
+        <ul>
+          <li>Pro, Max, Ultra</li>
+        </ul>
+      </td>
+      <td data-col="Notes">
+        <ul>
+          <li>Waitlist</li>
+          <li>US, India, Indonesia, Brazil, Japan</li>
+          <li>Custom MCP in Duet unconfirmed</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="https://grok.com/pricing">Grok (xAI)</a></th>
+      <td data-col="Bot">Grok Bot</td>
+      <td data-col="Plans">
+        <ul>
+          <li>Premium, Super, Ultra</li>
+          <li>Not Free or Plus</li>
+        </ul>
+      </td>
+      <td data-col="Notes">
+        <ul>
+          <li>Grok CLI is included in paid tiers</li>
+          <li>Grok CLI supports remote HTTP MCP</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="https://gemini.google/us/subscriptions/">Gemini (Google)</a></th>
+      <td data-col="Bot">Tasks in Gemini</td>
+      <td data-col="Plans">
+        <ul>
+          <li>Free</li>
+          <li>Personal accounts</li>
+        </ul>
+      </td>
+      <td data-col="Notes">
+        <ul>
+          <li>Not in the EEA, UK, Switzerland, or Nigeria</li>
+          <li>Custom MCP in Tasks unconfirmed</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="https://www.meta.com/help/subscriptions/1021145227643680/">Muse (Meta)</a></th>
+      <td data-col="Bot">Muse</td>
+      <td data-col="Plans">
+        <ul>
+          <li>Free, Power, Maximum</li>
+        </ul>
+      </td>
+      <td data-col="Notes">
+        <ul>
+          <li>Not yet available in some regions (for example Malaysia)</li>
+          <li>Limited testing</li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>

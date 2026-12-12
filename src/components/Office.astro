@@ -1,0 +1,133 @@
+<figure class="office">
+  <img src="/office.webp" width="1254" height="1254" fetchpriority="high"
+    alt="Two colleagues discuss a demo dashboard on the office wall. A foreground monitor shows Bilibi’s Delivery orders list." />
+  <!-- The wall display is an illustration. The desk shows the original
+       Commerce screenshots from the same nine-order walkthrough. -->
+  <svg class="wall" viewBox="0 0 900 500" preserveAspectRatio="none" role="img" aria-labelledby="board-title" aria-describedby="board-description">
+    <title id="board-title">Delivery orders · Demo</title>
+    <desc id="board-description">One of nine sample orders moves from draft to shipped to delivered. The sequence ends with four delivered, two shipped and three in draft.</desc>
+    <defs>
+      <linearGradient id="window-light" x2="95%" y2="35%">
+        <stop stop-color="#fff6df" stop-opacity=".14" />
+        <stop offset="1" stop-color="#fff6df" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <rect width="900" height="500" fill="#163530" />
+    <text x="32" y="75" fill="#fff9e8" font-size="68">Delivery orders</text>
+    <rect x="657" y="15" width="213" height="74" rx="37" fill="#e1f6ab" />
+    <text x="763" y="72" fill="#163530" text-anchor="middle" font-size="56">Demo</text>
+
+    <g fill="#103c31" text-anchor="middle">
+      <rect x="30" y="103" width="386" height="369" rx="25" fill="#e0f5d4" />
+      <text x="223" y="173" font-size="62">Delivered</text>
+      <g fill="none" stroke-width="27" transform="rotate(-90 223 320)">
+        <circle cx="223" cy="320" r="111" stroke="#b6dabc" />
+        <circle cx="223" cy="320" r="111" stroke="#087a59" stroke-linecap="round"
+          pathLength="9" stroke-dasharray="4 9" data-dial />
+      </g>
+      <text x="223" y="339" font-size="120" data-value="delivered">4</text>
+      <text x="223" y="387" font-size="41">of 9</text>
+    </g>
+    {[
+      { name: 'Draft', count: 3, y: 103, paper: '#ffdb92', ink: '#623119', bar: '#b64a1e' },
+      { name: 'Shipped', count: 2, y: 297, paper: '#dcd2ff', ink: '#3a2854', bar: '#6845a5' },
+    ].map(({ name, count, y, paper, ink, bar }) => (
+      <g transform={`translate(436 ${y})`} fill={ink}>
+        <rect width="434" height="175" rx="25" fill={paper} />
+        <text x="27" y="78" font-size="62">{name}</text>
+        <text x="401" y="86" text-anchor="end" font-size="91" data-value={name.toLowerCase()}>{count}</text>
+        <g transform="translate(30 111)">
+          {Array.from({ length: 9 }, (_, i) => (
+            <rect x={i * 42} width="36" height="34" rx="7" opacity=".16" />
+          ))}
+          <g data-meter={name.toLowerCase()} fill={bar}>
+            {Array.from({ length: 9 }, (_, i) => (
+              <rect x={i * 42} width="36" height="34" rx="7" opacity={i < count ? 1 : 0} />
+            ))}
+          </g>
+        </g>
+      </g>
+    ))}
+    <rect width="900" height="500" fill="url(#window-light)" />
+  </svg>
+  <div class="desk" aria-hidden="true">
+    <img src="/delivery-delivered.jpg" alt="" />
+    <img src="/delivery-shipped.jpg" alt="" data-stage="shipped" />
+    <img src="/delivery-draft.jpg" alt="" data-stage="draft" />
+  </div>
+  <button type="button" hidden aria-label="Pause delivery animation">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path class="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z" />
+      <path class="play" d="M6 3L21 12 6 21Z" />
+      <path class="replay" d="M4 10A8 8 0 1 1 6 18M4 4V10H10" fill="none" stroke="currentColor"
+        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+</figure>
+<script is:inline src="/office.js" defer></script>
+
+<style>
+  .office {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    color: var(--ink);
+    border-radius: .75rem;
+    overflow: clip;
+    background: #fbefd7;
+  }
+  img { display: block; width: 100%; height: auto; }
+  /* Cover the inside edge of each bezel, including subpixel rounding. */
+  .wall, .desk { box-shadow: 0 0 0 1px #252425; }
+  .wall {
+    position: absolute;
+    top: 16.55%;
+    left: 28.88%;
+    width: 42.22%;
+    height: 22.08%;
+    background: #163530;
+    font-weight: 680;
+    letter-spacing: -.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .desk {
+    position: absolute;
+    /* Align the application canvas with the foreground monitor bezel. */
+    top: 64.95%;
+    left: 70.5%;
+    width: 25.76%;
+    height: 14.79%;
+    transform-origin: top left;
+    transform: rotate(.45deg);
+    background: #fafaf8;
+    overflow: hidden;
+  }
+  .desk img { position: absolute; inset: 0; }
+  .desk [data-stage] { opacity: 0; }
+  button {
+    position: absolute;
+    top: .4rem;
+    left: .4rem;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: inherit;
+    background: rgb(255 250 238 / .9);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+  }
+  button:focus-visible { outline-offset: -3px; }
+  button:hover { background: var(--paper); }
+  button svg { display: block; margin: auto; }
+  button path { display: none; }
+  button[data-state="running"] .pause,
+  button[data-state="paused"] .play,
+  button[data-state="done"] .replay { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    button { display: none; }
+  }
+  @media (max-width: 53rem) {
+    .office { width: min(100%, 32rem); margin: 2.5rem auto 0; }
+  }
+</style>
