@@ -1,0 +1,71 @@
+<figure class="office">
+  <img src="/office.webp" width="1254" height="1254" fetchpriority="high"
+    alt="An office worker watches Bilibi’s delivery orders on a wall display. The order on his monitor moves from draft to shipped to delivered." />
+  {['wall', 'desk'].map((screen, index) => (
+    <div class:list={['screen', screen]} aria-hidden="true">
+      <div class="frames">
+        <img src={`/${screen}-delivered.jpg`} alt="" />
+        <img src={`/${screen}-shipped.jpg`} alt="" data-step={index ? 0.48 : 0.56} />
+        <img src={`/${screen}-draft.jpg`} alt="" data-step={index ? 0.20 : 0.30} />
+      </div>
+    </div>
+  ))}
+  <button type="button" hidden aria-label="Pause delivery animation">
+    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path class="pause" d="M5 4H10V20H5ZM14 4H19V20H14Z" />
+      <path class="play" d="M6 3L21 12 6 21Z" />
+      <path class="replay" d="M4 10A8 8 0 1 1 6 18M4 4V10H10" fill="none" stroke="currentColor"
+        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+</figure>
+<script is:inline src="/office.js" defer></script>
+
+<style>
+  .office {
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    color: var(--ink);
+    border-radius: .75rem;
+    overflow: clip;
+    background: #fbefd7;
+  }
+  img { display: block; width: 100%; height: auto; }
+  /* Match the two openings in the 1254px illustration. Bleed into the
+     inside edge of each bezel to avoid subpixel seams on small screens. */
+  .screen { position: absolute; overflow: hidden; }
+  .wall { inset: 7.1% 2.4% 52.39% 24.48%; }
+  .desk { inset: 56.38% 3.04% 22.17% 35.33%; }
+  .frames { position: absolute; inset: 0; }
+  .wall .frames { transform-origin: 92% 34%; }
+  .desk img:first-child { object-position: bottom; }
+  .screen img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+  .screen [data-step] { opacity: 0; }
+  button {
+    position: absolute;
+    top: .4rem;
+    left: .4rem;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    color: inherit;
+    background: rgb(255 250 238 / .9);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+  }
+  button:focus-visible { outline-offset: -3px; }
+  button:hover { background: var(--paper); }
+  button svg { display: block; margin: auto; }
+  button path { display: none; }
+  button[data-state="running"] .pause,
+  button[data-state="paused"] .play,
+  button[data-state="done"] .replay { display: block; }
+  @media (prefers-reduced-motion: reduce) {
+    button { display: none; }
+  }
+  @media (max-width: 53rem) {
+    .office { width: min(100%, 32rem); margin: 2.5rem auto 0; }
+  }
+</style>
